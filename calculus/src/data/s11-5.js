@@ -1,0 +1,21 @@
+const LB=(f,s='n=1',o=CV)=>r`$${SG(f,s)}$[[。求 $\displaystyle\lim_{n\to\infty}b_n$（$b_n=|a_n|$），並判斷級數的斂散性。|. Find $\displaystyle\lim_{n\to\infty}b_n$, where $b_n=|a_n|$, and decide whether the series converges.]]`,AC=(f,s='n=1')=>r`[[判斷級數是絕對收斂、條件收斂或發散：|Is the series absolutely convergent, conditionally convergent, or divergent?]] $${SG(f,s)}$`,BL=r`\lim b_n`;
+D('11.5','交錯級數與絕對收斂|Alternating Series and Absolute Convergence',[
+[2,'A',r`$\frac23-\frac25+\frac27-\frac29+\frac2{11}-\cdots$[[。寫出 $b_n=|a_n|$（$n$ 從 1 開始），並判斷級數的斂散性。|. Write $b_n=|a_n|$, starting at $n=1$, and decide whether the series converges.]]`,'n',[['b_n','2/(2n+1)'],[TC,0,CV]],[r`[[檢查 $b_n$ 遞減且趨近 0。|Check that $b_n$ decreases to 0.]]`]],
+[5,'A',LB(r`\frac{(-1)^{n-1}}{3+5n}`),'',[[BL,'0'],[TC,0,CV]],[r`[[$b_n$ 遞減且趨近 0 時，交錯級數收斂。|An alternating series converges when $b_n$ decreases to 0.]]`]],
+[7,'A',LB(r`(-1)^n\frac{3n-1}{2n+1}`),'',[[BL,'3/2'],[TC,1,CV]],[r`[[$b_n$ 不趨近 0，一般項也就不趨近 0。|If $b_n$ does not approach 0, neither do the terms.]]`]],
+[13,'A',LB(r`(-1)^{n-1}e^{2/n}`),'',[[BL,'1'],[TC,1,CV]],[r`$\frac2n\to0$`]],
+[9,'A',AC(r`(-1)^ne^{-n}`),'',[[TC,0,AB]],[r`[[取絕對值後是公比 $\frac1e$ 的幾何級數。|The absolute values form a geometric series with ratio $\frac1e$.]]`]],
+[22,'A',AC(r`\frac{(-1)^n}{n^4}`),'',[[TC,0,AB]],[r`[[取絕對值後是 $p=4$ 的 $p$ 級數。|The absolute values form a $p$-series with $p=4$.]]`]],
+[23,'A',AC(r`\frac{(-1)^{n-1}}{\sqrt[3]{n^2}}`),'',[[TC,1,AB]],[r`[[取絕對值後 $p=\frac23$。|With absolute values, $p=\frac23$.]]`]],
+[25,'A',AC(r`\frac{(-1)^n}{5n+1}`),'',[[TC,1,AB]],[r`$\dfrac1{5n+1}\ge\dfrac1{6n}$`]],
+[26,'A',AC(r`\frac{-n}{n^2+1}`),'',[[TC,2,AB]],[r`[[這不是交錯級數，每一項都是負的。|This is not an alternating series. Every term is negative.]]`]],
+[31,'A',AC(r`\frac{(-1)^n}{\ln n}`,'n=2'),'',[[TC,1,AB]],[r`$\dfrac1{\ln n}>\dfrac1n$`]],
+[20,'B',AC(r`(-1)^n\left(\sqrt{n+1}-\sqrt n\right)`),'',[[TC,1,AB]],[r`$\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}$`]],
+[37,'B',r`$${SG(r`\frac{(-1)^{n+1}}{n^6}`)}$[[。要使誤差小於 $0.00005$，由交錯級數估計定理，至少要加幾項？|. By the Alternating Series Estimation Theorem, how many terms must be added so that the error is less than $0.00005$?]]`,'',[[T('項數|Terms'),'5']],[r`[[找最小的 $n$ 使 $b_{n+1}<0.00005$。|Find the smallest $n$ with $b_{n+1}<0.00005$.]]`,r`$6^6=46656$`]],
+[39,'B',r`$${SG(r`\frac{(-1)^{n-1}}{n^22^n}`)}$[[。要使誤差小於 $0.0005$，由交錯級數估計定理，至少要加幾項？|. By the Alternating Series Estimation Theorem, how many terms must be added so that the error is less than $0.0005$?]]`,'',[[T('項數|Terms'),'5']],[r`[[比較 $n=5,6$ 時的 $n^22^n$ 和 $2000$。|Compare $n^22^n$ with $2000$ for $n=5,6$.]]`]],
+[41,'B',r`[[求 $${SG(r`\frac{(-1)^n}{(2n)!}`)}$ 的近似值，準確到小數點後第四位。|Approximate $${SG(r`\frac{(-1)^n}{(2n)!}`)}$ correct to four decimal places.]]`,'',[['','-0.459698','',]],[r`$-\frac1{2!}+\frac1{4!}-\frac1{6!}+\frac1{8!}-\cdots$`,r`$\frac1{8!}\approx0.000025$`]],
+[45,'B',r`$${SG(r`\frac{(-1)^{n-1}}n`)}$[[。第 50 個部分和 $s_{50}$ 比真正的和大還是小？誤差 $|R_{50}|$ 不超過多少？|. Is the 50th partial sum $s_{50}$ larger or smaller than the sum? What bound does the estimation theorem give for $|R_{50}|$?]]`,'',[['s_{50}',1,['比較大|larger','比較小|smaller']],[r`|R_{50}|\le`,'1/51']],[r`[[第 51 項是正的。|The 51st term is positive.]]`]],
+[46,'C',r`$${SG(r`\frac{(-1)^{n-1}}{n^p}`)}$[[。(a) $p>c$ 時收斂，求 $c$。(b) $p>d$ 時絕對收斂，求 $d$。|. (a) It converges for $p>c$. Find $c$. (b) It converges absolutely for $p>d$. Find $d$.]]`,'',[['c','0'],['d','1']],[r`[[$p\le0$ 時一般項不趨近 0。|When $p\le0$ the terms do not approach 0.]]`]],
+['P1','C',r`$${SG(r`(-1)^n\frac{(\ln n)^p}n`,'n=2')}$[[。(a) $p<c$ 時絕對收斂，求 $c$。(b) $p\ge c$ 時級數如何？|. (a) It converges absolutely for $p<c$. Find $c$. (b) What happens for $p\ge c$?]]`,'',[['c','-1'],[r`p\ge c`,1,AB]],[r`[[取絕對值後用積分審斂法，令 $u=\ln x$。|Use the Integral Test on the absolute values with $u=\ln x$.]]`,r`[[$f(x)=\frac{(\ln x)^p}x$ 在 $\ln x>p$ 時遞減。|$f(x)=\frac{(\ln x)^p}x$ is decreasing once $\ln x>p$.]]`]],
+['P2','C',AC(r`\frac{(-1)^n}{n\sqrt{\ln(n^2+1)}}`,'n=2')+r`[[ 另外，$\displaystyle\int_2^\infty\frac{dx}{x\sqrt{\ln x}}$ 的值是多少（發散時填 $\infty$）？| Also find $\displaystyle\int_2^\infty\frac{dx}{x\sqrt{\ln x}}$ (enter $\infty$ if it diverges).]]`,'',[[T('積分|Integral'),'inf'],[TC,1,AB]],[r`[[$n\ge2$ 時 $n^2+1<n^3$，所以 $\ln(n^2+1)<3\ln n$。|For $n\ge2$, $n^2+1<n^3$, so $\ln(n^2+1)<3\ln n$.]]`,r`[[再用交錯級數審斂法。|Then use the Alternating Series Test.]]`]]
+]);

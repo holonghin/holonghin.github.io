@@ -1,0 +1,20 @@
+D('12.6','柱面與二次曲面|Cylinders and Quadric Surfaces',[
+[3,'A',r`[[$x^2+z^2=4$ 在 $\mathbb R^3$ 中是什麼曲面？它平行於哪一軸？|What surface in $\mathbb R^3$ is $x^2+z^2=4$, and which axis is it parallel to?]]`,'',[[TY,6,SURF],[AL,1,AX]],[r`[[方程式缺少哪個變數，就沿那個方向延伸。|The surface extends along the direction of the missing variable.]]`]],
+[4,'A',r`[[$y^2+9z^2=9$ 在 $\mathbb R^3$ 中是什麼曲面？它平行於哪一軸？|What surface in $\mathbb R^3$ is $y^2+9z^2=9$, and which axis is it parallel to?]]`,'',[[TY,6,SURF],[AL,0,AX]],[r`[[缺少的變數是 $x$。|The missing variable is $x$.]]`]],
+[7,'A',r`[[$xy=1$ 在 $\mathbb R^3$ 中是什麼曲面？它平行於哪一軸？|What surface in $\mathbb R^3$ is $xy=1$, and which axis is it parallel to?]]`,'',[[TY,6,SURF],[AL,2,AX]],[r`[[每個水平截痕都是同一條雙曲線。|Every horizontal trace is the same hyperbola.]]`]],
+[13,'A',r`[[判別|Identify]] $x=y^2+4z^2$ [[並指出它的軸。|and give its axis.]]`,'',[[TY,1,SURF],[AL,0,AX]],[r`$x=k>0$ [[的截痕是橢圓，另外兩個方向是拋物線。|gives ellipses; the other traces are parabolas.]]`]],
+[14,'A',r`[[判別|Identify]] $4x^2+9y^2+9z^2=36$ [[，並求它與正 $x$ 軸、正 $y$ 軸的交點座標。|and find where it meets the positive $x$- and $y$-axes.]]`,'',[[TY,0,SURF],['x','3'],['y','2']],[r`[[兩邊除以 36。|Divide by 36.]]`]],
+[15,'A',r`[[判別|Identify]] $x^2=4y^2+z^2$ [[並指出它的軸。|and give its axis.]]`,'',[[TY,3,SURF],[AL,0,AX]],[r`$x=0$ [[的截痕只有一點。|gives a single point.]]`]],
+[16,'A',r`[[判別|Identify]] $z^2-4x^2-y^2=4$ [[並指出它的軸。|and give its axis.]]`,'',[[TY,5,SURF],[AL,2,AX]],[r`$z=0$ [[時沒有點，所以曲面分成兩片。|gives no points, so the surface has two pieces.]]`]],
+[17,'A',r`[[判別|Identify]] $9y^2+4z^2=x^2+36$ [[並指出它的軸。|and give its axis.]]`,'',[[TY,4,SURF],[AL,0,AX]],[r`[[寫成|Rewrite as]] $\frac{y^2}4+\frac{z^2}9-\frac{x^2}{36}=1$[[，只有一個負號。|, which has one minus sign.]]`]],
+[19,'A',r`[[判別|Identify]] $\dfrac{x^2}9+\dfrac{y^2}{25}+\dfrac{z^2}4=1$ [[，並求三個正半軸長 $a,b,c$（$x,y,z$ 方向）。|and give the semi-axes $a,b,c$ in the $x,y,z$ directions.]]`,'',[[TY,0,SURF],['a','3'],['b','5'],['c','2']],[r`[[分母是半軸長的平方。|The denominators are the squares of the semi-axes.]]`]],
+[21,'A',r`[[判別 $y=z^2-x^2$，並說明 $y=k\neq0$ 的截痕是什麼曲線。|Identify $y=z^2-x^2$ and the traces in $y=k\neq0$.]]`,'',[[TY,2,SURF],[T('截痕|Traces'),2,['橢圓|ellipses','拋物線|parabolas','雙曲線|hyperbolas']]],[r`[[兩個平方項正負號相反。|The two squares have opposite signs.]]`]],
+[33,'B',r`[[化成標準式並判別：|Reduce to standard form and classify:]] $y^2=x^2+\frac19z^2$`,'',[[TY,3,SURF],[AL,1,AX]],[r`[[常數項是 0。|The constant term is 0.]]`]],
+[35,'B',r`[[把 $x^2+2y-2z^2=0$ 解成 $y=f(x,z)$ 並判別。|Solve $x^2+2y-2z^2=0$ for $y$ and classify the surface.]]`,'x z',[['y','z^2-x^2/2'],[TY,2,SURF]],[r`[[一次項是 $y$，平方項 $x^2$ 與 $z^2$ 異號。|$y$ is linear, and $x^2$ and $z^2$ have opposite signs.]]`]],
+[36,'B',r`[[化成標準式並判別：|Reduce to standard form and classify:]] $y^2=x^2+4z^2+4$`,'',[[TY,5,SURF],[AL,1,AX]],[r`$\frac{y^2}4-\frac{x^2}4-z^2=1$[[，有兩個負號。|, with two minus signs.]]`]],
+[37,'B',r`[[配方後判別|Complete the squares and classify]] $x^2+y^2-2x-6y-z+10=0$[[，並求頂點。|. Find the vertex.]]`,'',[[TY,1,SURF],['x_0','1'],['y_0','3'],['z_0','0']],[r`$(x-1)^2+(y-3)^2=\ ?$`]],
+[40,'B',r`[[配方後判別|Complete the squares and classify]] $4x^2+y^2+z^2-24x-8y+4z+55=0$[[，並求中心。|. Find the center.]]`,'',[[TY,0,SURF],['x_0','3'],['y_0','4'],['z_0','-2']],[r`$4(x-3)^2+(y-4)^2+(z+2)^2=\ ?$`]],
+[39,'C',r`[[把 $x^2-y^2+z^2-4x-2z=0$ 配方成 $(x-a)^2-y^2+(z-c)^2=k$，並判別曲面。|Write $x^2-y^2+z^2-4x-2z=0$ as $(x-a)^2-y^2+(z-c)^2=k$ and classify the surface.]]`,'',[['a','2'],['c','1'],['k','5'],[TY,4,SURF]],[r`[[兩邊加 $4+1$。|Add $4+1$ to both sides.]]`,r`[[要看 $k$ 的正負才能決定單葉或雙葉。|The sign of $k$ decides between one and two sheets.]]`]],
+[47,'C',r`[[把曲線 $y=\sqrt x$ 繞 $x$ 軸旋轉，求所得曲面的方程式 $x=f(y,z)$ 並判別。|Rotate $y=\sqrt x$ about the $x$-axis. Find the surface as $x=f(y,z)$ and classify it.]]`,'y z',[['x','y^2+z^2'],[TY,1,SURF]],[r`[[曲面上的點到 $x$ 軸的距離 $\sqrt{y^2+z^2}$ 等於 $\sqrt x$。|A point's distance $\sqrt{y^2+z^2}$ from the $x$-axis equals $\sqrt x$.]]`]],
+[49,'C',r`[[求到點 $(-1,0,0)$ 與平面 $x=1$ 等距的所有點形成的曲面 $x=f(y,z)$，並判別。|Find the surface $x=f(y,z)$ of all points equidistant from $(-1,0,0)$ and the plane $x=1$, and classify it.]]`,'y z',[['x','-(y^2+z^2)/4'],[TY,1,SURF]],[r`$(x+1)^2+y^2+z^2=(x-1)^2$`]]
+]);

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>微積分練習</title>
+<meta data-p name="claude:search" content="台大微積分 1、2、3、4 的互動練習題，可切換中文與英文，也可切換 05–09 班與 10–13 班（微積分 4 只有 05–09 班）。涵蓋極限、微分、積分、微分方程、機率、經濟應用、多變數微積分、向量微積分與級數。每節有 A、B、C 三級共 25 題。學生直接打字或用畫面上的數學鍵盤作答，輸入時就排版成數學式，並立刻知道對錯，卡住時可以按 Hint 或看簡答。用法類似 WeBWorK 線上作業。">
+<meta data-p name="viewport" content="width=device-width,initial-scale=1">
+<link data-p rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link data-p rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style data-p>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17172b);--ink:light-dark(#1b1b3a,#f1f0fa);--soft:light-dark(#5b5b78,#b3b2cc);--line:light-dark(#d5d5e0,#3d3d5c);--field:light-dark(#ffd23f,#4a3a00);--fink:light-dark(#1b1b3a,#fff3c4);--blue:light-dark(#2a3fd6,#9fabff);--on:light-dark(#fff,#17172b);--ok:light-dark(#0a7a4b,#5fd6a0);--no:light-dark(#c02235,#ff94a0);--tint:light-dark(#f4f4fb,#212140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+header,main,footer{padding:clamp(20px,3vw,40px) max(16px,calc((100% - 960px)/2))}
+header{background:var(--field);color:var(--fink)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.1;font-weight:900;margin:0 0 16px}
+h2{font-size:24px;line-height:1.3;margin:40px 0 4px}h2:first-child{margin-top:0}
+h2+p{margin:0 0 8px;color:var(--soft)}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:1.5px solid currentColor;border-radius:8px;background:none;cursor:pointer;font-weight:500}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.top button[aria-pressed=true]{background:var(--fink);color:var(--field);border-color:var(--fink)}
+.gap{flex:1}
+#acct{gap:8px 18px}#acct a{color:inherit;font-weight:500;padding-block:9px}#acct p{margin:0;font-weight:500}
+.secs{display:grid;gap:8px}.secs>div{display:flex;flex-wrap:wrap;gap:6px}
+.secs button{width:62px;min-height:48px;padding:2px 0;line-height:1.15;font-weight:700}
+.secs small{display:block;font-size:12px;font-weight:500}
+.secs button[aria-current]{background:var(--fink);color:var(--field);border-color:var(--fink)}
+.secs button.ok:not([aria-current]){background:var(--ok);border-color:var(--ok);color:var(--on)}
+header h2{font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:32px 0 14px;outline:0}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.next button{margin-inline-end:auto}.next button+button,.next button.r{margin-inline:auto 0}
+.tree{display:grid;gap:10px}
+.lv{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;gap:14px}
+.lv>b{width:44px;height:44px;border-radius:50%;background:var(--fink);color:var(--field);display:grid;place-items:center;font-size:20px}
+.lv>div{display:flex;flex-wrap:wrap;gap:6px}
+.lv button{width:46px;padding:0;border-radius:23px}
+.lv button.ok{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.lv button.no{border-style:dashed;border-width:2.5px}
+.lv button.seen{text-decoration:underline;text-underline-offset:4px}
+#sum{margin:14px 0 0;font-weight:500}
+details{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:28px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding-block:8px}
+details table{border-collapse:collapse}details td,details th{padding:4px 20px 4px 0;text-align:start}
+code{background:var(--tint);padding:1px 6px;border-radius:4px;font-size:.95em;overflow-wrap:anywhere}
+article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 12px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:8px}
+body:has(.fig) article{grid-template-columns:96px minmax(0,1fr)}
+article>h3{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:26px;line-height:1.25;font-weight:900;color:var(--blue)}
+article p{margin:0 0 10px;max-width:42em}
+.g{border-collapse:collapse;margin:0 0 12px}.g td,.g th{border:1px solid var(--line);padding:6px 16px;text-align:center}
+.scroll{overflow-x:auto}.math{overflow-x:auto;overflow-y:hidden;padding-block:2px}
+.row{display:grid;grid-template-columns:max-content minmax(0,24em) max-content max-content;gap:4px 10px;align-items:center;margin-bottom:10px}
+.row math-field,.row select{display:block;width:100%;min-height:50px;border:1.5px solid var(--soft);border-radius:8px;padding:4px 10px;background:var(--bg);color:var(--ink);font-size:20px;--caret-color:var(--blue);--selection-background-color:var(--blue);--selection-color:var(--on);--contains-highlight-background-color:var(--tint);--placeholder-color:var(--soft);--smart-fence-color:var(--ink);--smart-fence-opacity:.6}
+.row select{font-size:17px}
+math-field:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+math-field::part(virtual-keyboard-toggle),math-field::part(menu-toggle){display:none}
+math-field:not(:defined){height:50px}
+.row.ok math-field,.row.ok select{border-color:var(--ok);border-width:2.5px}.row.no math-field,.row.no select{border-color:var(--no);border-width:2.5px}
+.kb{width:50px;height:50px;padding:0;display:grid;place-items:center}.kb[aria-expanded=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.fb{grid-column:2/-1;width:0;min-width:100%}.fb:empty{display:none}
+#pad{position:fixed;inset:auto 0 0;z-index:5;background:var(--field);color:var(--fink);padding:10px max(8px,calc((100% - 720px)/2)) max(10px,env(safe-area-inset-bottom,0px));display:grid;gap:6px;box-shadow:0 -2px 12px #0003}
+#pad[hidden]{display:none}
+#pad>div{display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#pad button{padding:0;min-height:44px;background:var(--bg);color:var(--ink);border-color:transparent;font-size:18px}
+#pad .fn button{font-size:16px}#pad .end{grid-template-columns:1fr 1fr 1.3fr 1.3fr 1.8fr;grid-auto-columns:auto}#pad .end button{white-space:nowrap}
+#pad button[data-c=go]{background:var(--blue);color:var(--on);font-size:15px;font-weight:700}
+#pad button:active{background:var(--tint)}
+.fb{font-weight:500}.ok .fb{color:var(--ok)}.no .fb{color:var(--no)}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-items:center}.edb{border-style:dashed;color:var(--blue)}.tag{font-size:14px;color:var(--soft)}
+#tch{margin:24px 0 0;padding-top:16px;border-top:1.5px solid currentColor}#tch[hidden]{display:none}#tmsg{flex:1 1 20em;margin:0;overflow-wrap:anywhere}#upd{background:var(--fink);color:var(--field);border-color:var(--fink);font-weight:700}button:disabled{opacity:.6;cursor:default}
+#ed{border:2px solid var(--blue);border-radius:8px;padding:20px clamp(12px,2.5vw,24px);margin:16px 0 32px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#ed h3{margin:0;font-size:20px}#ed p{margin:0;max-width:44em;font-size:15px;color:var(--soft)}
+#ed label:not(.ck){display:grid;gap:4px;flex:1}#ed label>span{font-weight:500;font-size:15px}#ed textarea,#ed input[type=text]{width:100%;font:15px/1.6 ui-monospace,Consolas,"Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;padding:9px 12px;min-height:46px;resize:vertical;overflow:hidden}
+#ed textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}#ed fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:0;display:grid;gap:12px;justify-items:start}#ed fieldset>*{max-width:100%}#ed fieldset>label,#ed fieldset>.ln,#ed .opts,#ed fieldset>.scroll{width:100%}#ed legend{font-weight:700;padding:0 6px}
+#ed output{display:block;overflow-x:auto;overflow-y:hidden;padding:2px 0}#ed output:empty{display:none}#ed .ln{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#ed .ln>label{flex:1 1 200px}#ed .opts{display:grid;gap:10px}#ed .ln>input[type=radio]{width:24px;height:24px;margin:11px 0;accent-color:var(--blue)}#ed .ck{display:flex;gap:10px;align-items:start}#ed .ck input{width:22px;height:22px;margin:2px 0;accent-color:var(--blue);flex:none}
+#ed td{padding:0 6px 6px 0}#ed td input{min-width:9em}#ed>button{justify-self:start}#ed .go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:700}#ed .end{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}#ed .msg{white-space:pre-line;color:var(--ink);font-weight:500}#ed .msg:empty{display:none}#ed .msg.bad{color:var(--no)}#edn{margin:16px 0 28px}
+.act .go{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:700}
+.box{background:var(--tint);border-radius:8px;padding:12px 16px;margin-top:12px;overflow-x:auto}.box p{margin:4px 0}
+.rv{border:0;padding:0;margin-bottom:36px}.rv summary{font-size:20px}
+.key{background:var(--tint);border-inline-start:4px solid var(--blue);padding:14px 20px 8px}.key p{margin:0 0 10px;max-width:none}
+.eq{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 32px}.eq>.math{max-width:100%}.eq .katex-display{margin:.45em 0}
+.key .g{margin:4px 0 12px;background:var(--bg)}.key b,.tip b{font-weight:700}
+.tip{border-inline-start:4px solid var(--line);padding:4px 20px;margin-top:12px}.tip ul{margin:4px 0;padding-inline-start:20px}.tip li{margin:4px 0}
+.fig{width:44px;min-height:44px;padding:0;display:grid;place-items:center;color:var(--blue);border-radius:8px}.fig[aria-expanded=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.figs{margin:0 0 16px}.figs>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;max-width:760px}.figs>p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+canvas{display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px}canvas.d3{cursor:grab;touch-action:pan-y}canvas.d3:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.key canvas{width:150px;height:112px;border:0;margin:auto}
+article>h3{flex-wrap:wrap;align-content:flex-start}.sb{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-color:transparent;color:var(--soft)}.sb svg{fill:none}.sb[aria-pressed=true]{color:light-dark(#a86400,#ffd23f)}.sb[aria-pressed=true] svg{fill:currentColor}.sb:hover{border-color:currentColor}
+.lv button.st{position:relative}.lv button.st::after{content:"★";position:absolute;top:-9px;right:-3px;font-size:15px;line-height:1;color:var(--fink);-webkit-text-stroke:3px var(--field);paint-order:stroke fill}
+body[data-view] :is(#crs,#secs,#sec,#tree,#sum,#hw,#rv,#list,#next,#class-05-09,#class-10-13,#clear){display:none!important}
+.nl{display:grid;gap:4px;margin:0 0 10px;max-width:42em}.nl>span{font-weight:700}textarea[data-nt]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;padding:8px 12px;resize:vertical;field-sizing:content;min-height:76px}textarea[data-nt]:focus-visible{outline:3px solid var(--blue);outline-offset:1px}.nb{overflow:visible}
+.its,.ach{list-style:none;margin:0;padding:0}.its>li{padding:24px 0;border-bottom:1px solid var(--line)}.its h3{margin:0;font-size:21px;color:var(--blue)}.its p{margin:0 0 10px;max-width:42em}.its .tag{margin-bottom:8px}.fx{color:var(--ok)}.wa{overflow-x:auto;overflow-y:hidden;padding-block:3px}
+.flt{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px}.flt label{display:flex;gap:8px;align-items:center;font-weight:500}.flt select{min-height:44px;border:1.5px solid var(--soft);border-radius:8px;padding:4px 10px;background:var(--bg)}#vw h2:focus{outline:0}#vw>button{margin-top:20px}#vw>.box{margin-top:20px}
+#vw>h3{font-size:20px;margin:36px 0 12px}.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:20px 32px}.ach>li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}.ach b{font-size:17px}.ach p{margin:0 0 4px;color:var(--soft);font-size:15px;line-height:1.5}.ach small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}.ach>li:not(.on) b{color:var(--soft)}
+progress{display:block;appearance:none;width:100%;max-width:420px;height:8px;border:0;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}
+.bg{width:72px;height:72px;display:grid;place-items:center;font-size:20px;white-space:nowrap;border:2px dashed var(--line);border-radius:50%;color:var(--soft);flex:none}.bg.t2{border-radius:12px}.bg.t3{border-radius:12px 36px}.bg.on{background:var(--field);color:var(--fink);border:2px solid var(--fink)}.bg.t3.on{background:var(--blue);color:var(--on);border-color:var(--blue)}.hid{margin-top:32px;color:var(--soft)}
+#toast{position:fixed;bottom:max(16px,env(safe-area-inset-bottom,0px));right:12px;z-index:9;max-width:min(400px,calc(100vw - 24px))}#toast button{display:flex;gap:14px;align-items:center;text-align:start;background:var(--ink);color:var(--bg);border:0;padding:12px 20px 12px 12px;border-radius:12px;box-shadow:0 6px 24px #0005;animation:tin .35s ease-out}#toast span>small,#toast span>b{display:block;line-height:1.45}#toast b{font-size:18px}#toast small{font-size:14px}#toast .bg{width:60px;height:60px;border:0}@keyframes tin{from{transform:translateY(130%)}}body:has(#pad:not([hidden])) #toast{bottom:auto;top:12px}@media(prefers-reduced-motion:reduce){#toast button{animation:none}}
+footer{color:var(--soft);font-size:14px}[hidden]{display:none!important}
+article>h3>.fig+span{line-height:44px}
+@media(max-width:600px){body article,body:has(.fig) article{grid-template-columns:minmax(0,1fr)}article>h3{display:flex;align-items:center;margin-bottom:10px}article>h3>.sb{margin-inline-start:auto}.key{padding-inline:12px}.key .g td,.key .g th{padding:4px 6px}.key canvas{width:112px;height:96px}.row{grid-template-columns:minmax(0,1fr) max-content}.row>label{grid-column:1/-1}.fb{grid-column:1/-1}.secs button{width:56px}.row>span:empty{display:none}.row>.u{grid-column:1/-1;grid-row:3}#pad button{font-size:17px}#pad .fn{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr))}#pad .fn button{min-height:40px}.top button{padding-inline:12px}h1{font-size:30px}.gap{flex:0 0 100%;margin-top:-8px}}
+</style></head><body>
+<header data-p>
+<h1 id="h1">微積分 3 練習</h1>
+<div class="top" id="nav" role="group"></div>
+<div class="top" id="crs" role="group"><button data-crs="1"></button><button data-crs="2"></button><button data-crs="3"></button><button data-crs="4"></button></div>
+<div class="top" id="grp" role="group" aria-label="班群"><button id="class-05-09">05–09 班</button><button id="class-10-13">10–13 班</button><span class="gap"></span><button data-lang="zh" lang="zh-Hant">中文</button><button data-lang="en" lang="en">English</button></div>
+<nav class="secs" id="secs"></nav>
+<h2 id="sec" tabindex="-1"></h2>
+<div class="tree" id="tree"></div>
+<p id="sum" aria-live="polite"></p>
+<div class="top" id="tch" role="group" hidden><button id="stu"></button><button id="tea"></button><button id="upd" hidden></button><p id="tmsg" role="status"></p></div>
+</header>
+<main data-p>
+<details id="hw"><summary id="how"></summary><div id="howto"></div></details>
+<details id="rv" class="rv" open><summary id="rvh"></summary><div id="rvb"></div></details>
+<div id="list"></div>
+<div class="next" id="next"></div>
+<div id="vw"></div>
+</main>
+<footer data-p><p id="foot"></p><button id="clear"></button></footer>
+<div data-p id="pad" hidden role="group"></div>
+<script data-p src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script data-p src="https://cdn.jsdelivr.net/npm/mathlive@0.105.3/mathlive.min.js"></script>
+<script data-p type="application/json" id="edits">{}</script>
+<script data-p>
+const PARTS=[...document.querySelectorAll("[data-p]")].map(e=>[e,e.tagName==="SCRIPT"?null:e.outerHTML]),TITLE=document.title; // 頁面原始碼，教師版更新學生版時用來重建
+const R=(a,b)=>a+Math.random()*(b-a);
+/*DATA*/
+/*TERMS*/
+const CRS={'class-05-09':{1:'1.5 2.2 2.3 2.4 2.5 2.6 2.7 2.8 3.1 3.2 3.3 3.4 3.5 3.6 3.9 3.10 4.1 4.2 4.3 4.4 4.5 4.7 4.9',2:'5.1 5.2 5.3 5.4 5.5 6.1 6.2 6.3 6.5 7.1 7.2 7.3 7.4 7.5 7.8 8.1 8.5 9.1 9.3 9.5',3:'12.6 14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 15.1 15.2 15.3 15.4 15.6 15.7 15.8 15.9',4:'16.1 16.2 16.3 16.4 16.5 16.6 16.7 16.8 16.9 11.1 11.2 11.3 11.4 11.5 11.6 11.8 11.9 11.10'},
+ 'class-10-13':{1:'2.2 2.3 2.5 2.6 2.7 2.8 3.1 3.2 3.3 3.4 3.5 3.6 3.8 3.10 4.1 4.2 4.3 4.4 4.5 4.7 W1',2:'4.9 5.1 5.2 5.3 5.4 5.5 6.1 6.5 7.1 7.2 7.3 7.4 7.5 7.8 8.4 8.5 9.1 9.3 9.4 9.5 11.9 11.10',3:'10.1 10.2 10.3 12.6 14.1 14.2 14.3 14.4 14.5 14.6 14.7 14.8 15.1 15.2 15.3 15.4 15.6 15.9'}};
+const SECS={},WH={};for(const c in CRS){SECS[c]=[];WH[c]={};for(const n in CRS[c])for(const k of CRS[c][n]=CRS[c][n].split(' ')){SECS[c].push(k);WH[c][k]=+n}}
+const crs=(k,set=S.set)=>WH[set][k]; // 這一節屬於哪一門課，兩個班群不同
+const ttl=k=>{const t=BANK[k].title,e=at(t,'en',pick);return en()?e:`${pick(t)}（${e}）`};
+const secName=k=>k==='W1'?pick('經濟|Econ'):k;
+const Q={};for(const k in BANK)for(const q of BANK[k].items)Q[k+'-'+q.no]=q;
+const list=(sec,set)=>BANK[sec].items.filter(q=>!q.c||set.endsWith(q.c===5?'09':'13')).map(q=>sec+'-'+q.no);
+const LV={zh:{A:'鞏固本節最基本的概念',B:'與課本例題相近',C:'結合多個概念，或用到前面章節'},en:{A:'The most basic ideas of the section',B:'Similar to the examples in the textbook',C:'Combine several ideas, some from earlier sections'}};
+const HOW=(a,b)=>`<div class="scroll"><table><tr><th>${a}</th><th>${b}</th></tr>`+[['t^3','t^3'],['\\frac{x+y}{2z}','(x+y)/2z'],['\\sqrt{t}\\,\\sin x','sqrt t → sin x'],['\\frac{\\sin\\theta}{r}','(sin theta)/r'],['e^{y/z}','e^y/z'],['\\frac{3\\pi}{4}','3pi/4'],['\\frac{\\ln 5}{2}','(ln 5)/2'],...{1:[['\\arctan(2x)','arctan(2x)'],['\\infty','inf']],2:[['\\ln|x-1|','ln |x-1|'],['\\arctan(2x)','arctan(2x)']],3:[['w_x\\,x_u','wx xu']],4:[['\\frac{(-1)^nx^{2n}}{(2n)!}','(-1)^n → x^2n → /(2n)!'],['\\infty','inf']]}[crs(S.sec)]].map(([t,c])=>`<tr><td>${K(t)}</td><td><code>${c}</code></td></tr>`).join('')+'</table></div>';
+const UI={
+zh:{crs:'課程',cn:k=>`微積分 ${k}`,h1:k=>`微積分 ${k} 練習`,c:['05–09 班','10–13 班'],cg:'班群',how:'答案怎麼輸入',
+ howto:()=>`<p>直接打字，輸入框會立刻排成數學式；或按輸入框旁的鍵盤圖示，一個一個按出答案。用方向鍵 → 離開分數（fraction）、根號（root）或指數（exponent）。等價的寫法都算對。</p>${HOW('想輸入','打字')}<p>數值題可填分數、根號或小數。取近似值時，至少保留三位有效數字（significant figures）。${crs(S.sec)===2?'不定積分（indefinite integral）後面的 +C 可寫可不寫，相差常數都算對。':''}</p>`,
+ foot:'題號對應 Stewart, Calculus: Early Transcendentals 9e（Metric）各節習題，敘述經改寫，部分證明題與作圖題改成填答。P 開頭的題號是依考古題題型或講義自編的題目。',fl:'作答紀錄、星號、錯題本和成就只存在這個瀏覽器。',fh:'作答紀錄存在課程的伺服器，授課老師看得到。',
+ clear:'清除本節作答紀錄',sure:'再按一次就清除本節作答',secs:'章節',rv:'重點整理',tip:'解題前檢查',fig:n=>`第 ${n} 題的圖形`,fd:'拖曳可以轉動立體圖。',fs:'看圖也算提示，先想想各方向的截痕（trace）再打開會更有收穫。',ff:'此圖取 ',prev:'上一節',next:'下一節',eq:'答案',lv:l=>l+' 級',sum:(n,N,a,A)=>`本節答對 ${n} / ${N} 題，全部答對 ${a} / ${A} 題。點題號可以跳到該題。`,sc:(k,n,N)=>`${k}，答對 ${n} / ${N} 題`,
+ q:(i,c)=>`第 ${i} 題${c==='ok'?'，已答對':c?'，尚未全對':''}`,go:'對答案',h:['Hint','再給一個 Hint','收起 Hint'],a:['看簡答','收起簡答'],s:'簡答：',pick:'請選擇',kb:'開關數學鍵盤',ans:'作答欄',hide:'收起',
+ k:{left:'左移',right:'右移',del:'刪除',clr:'清空'},lib:'數學輸入框沒有載入。請確認網路連線後重新整理頁面。',
+ m:{ok:'正確',sel:'還沒選。',empty:'還沒填。',sign:'再想想偏導數（partial derivative）正負號（sign）的意思。',neg:'只差一個負號，檢查正負號（sign）。',no:'不對，再檢查一次。',comma:'一格只填一個答案，不要用逗號。',num:x=>`看不懂「${x}」，這題請填數值。`,var:(x,v)=>`看不懂「${x}」。可用的變數（variable）：${v}。`,open:'算式還沒寫完，有空格沒填。',par:'括號（parentheses）不成對。',inv:'反函數（inverse function）請用 arctan、arcsin 之類的寫法，不要用 −1 次方。',op:x=>`「${x}」的位置不對。`}},
+en:{crs:'Course',cn:k=>`Calculus ${k}`,h1:k=>`Calculus ${k} practice`,c:['Classes 05–09','Classes 10–13'],cg:'Class group',how:'How to enter answers',
+ howto:()=>`<p>Just type: the box turns your input into math as you go. Or press the keyboard icon beside the box and tap the answer in key by key. Use the → key to leave a fraction, root or exponent. Any equivalent form counts.</p>${HOW('To enter','Type')}<p>Numerical answers can be fractions, roots or decimals. Keep at least three significant figures when you round.${crs(S.sec)===2?' For indefinite integrals the + C is optional, and answers that differ by a constant count.':''}</p>`,
+ foot:'Problem numbers follow the section exercises in Stewart, Calculus: Early Transcendentals 9e (Metric). The wording is our own, and some proof and sketching exercises are turned into fill-in problems. Problems numbered P are written by us, following past exams and the course handouts.',fl:' Your work, stars, notes and achievements are saved only in this browser.',fh:' Your work is saved on the course server, and your instructors can see it.',
+ clear:'Clear my answers in this section',sure:'Press again to clear this section',secs:'Sections',rv:'Summary',tip:'Check before you solve',fig:n=>`Figure for problem ${n}`,fd:'Drag to rotate the 3D figure.',fs:'The figure is also a hint. Try to picture the traces before you look.',ff:'Drawn with ',prev:'Previous',next:'Next',eq:'Answer',lv:l=>'Level '+l,sum:(n,N,a,A)=>`${n} of ${N} correct in this section, ${a} of ${A} overall. Select a number to jump to that problem.`,sc:(k,n,N)=>`${k}, ${n} of ${N} correct`,
+ q:(i,c)=>`Problem ${i}${c==='ok'?', correct':c?', not all correct yet':''}`,go:'Check',h:['Hint','Another hint','Hide hints'],a:['Show answer','Hide answer'],s:'Answer: ',pick:'Choose',kb:'Toggle math keyboard',ans:'Answer box',hide:'Hide',
+ k:{left:'Move left',right:'Move right',del:'Delete',clr:'Clear'},lib:'The math input did not load. Check your connection and reload the page.',
+ m:{ok:'Correct',sel:'Nothing chosen yet.',empty:'Nothing entered yet.',sign:'Think again about what the sign of the partial derivative means.',neg:'Only the sign is wrong.',no:'Not correct. Check your work.',comma:'Enter one answer per box, without commas.',num:x=>`“${x}” is not recognized. This answer is a number.`,var:(x,v)=>`“${x}” is not recognized. Variables you can use: ${v}.`,open:'The expression is unfinished: something is still blank.',par:'The parentheses do not match.',inv:'Write arctan and so on for inverse functions, not a power of −1.',op:x=>`“${x}” is out of place.`}}};
+
+// 算式解析：字串 → 語法樹 → 數值 / LaTeX
+const GR={theta:'θ',rho:'ρ',phi:'φ',alpha:'α',epsilon:'ε'},gr=x=>x==='epsilon'?'\\varepsilon':GR[x]?'\\'+x:x;
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),cot:x=>1/Math.tan(x),arctan:Math.atan,arcsin:Math.asin,arccos:Math.acos,ln:Math.log,log:Math.log,exp:Math.exp,sqrt:Math.sqrt,abs:Math.abs};
+function clean(s,L){
+  if(L){ // 輸入框傳回的 LaTeX
+    if(/\\placeholder|\{\s*\}|\(\s*\)/.test(s))throw['open'];
+    s=s.replace(/\\m?left\s*(?:\||\\[lr]?vert)/g,' abs(').replace(/\\m?right\s*(?:\||\\[lr]?vert)/g,')').replace(/\\lvert/g,' abs(').replace(/\\rvert/g,')').replace(/\\(?:vert|mid)(?![a-z])/g,'|').replace(/\\exponentialE/g,' e ').replace(/\\(?:mathrm|operatorname|mathit)\{(\w+)\}/g,' $1 ').replace(/\\m(left|right)/g,'\\$1').replace(/\\(left|right)/g,' ').replace(/\\(?:lbrack|lparen)/g,'(').replace(/\\(?:rbrack|rparen)/g,')').replace(/\\[dt]?frac/g,'\\frac')
+     .replace(/\\sqrt(?=[^{\[])\s*(\\[a-z]+|.)/g,'\\sqrt{$1}').replace(/\^\s*(\\[a-z]+|[^{\s])/g,'^{$1}');
+  }
+  s=s.replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').normalize('NFKC').replace(/[−–—]/g,'-').replace(/[×·⋅∙]/g,'*').replace(/÷/g,'/').replace(/π/g,' pi ').replace(/[θϑ]/g,' theta ').replace(/ρ/g,' rho ').replace(/[φϕ]/g,' phi ').replace(/α/g,' alpha ').replace(/[εϵ]/g,' epsilon ').replace(/\\var(phi|theta|rho|epsilon)/g,' $1 ').replace(/√/g,' sqrt ').replace(/∞|\\?\b(?:infinity|infty|inf|oo)(?![a-z])/g,' inf ');
+  s=s.replace(/\\(left|right|,|;|!|quad)/g,' ').replace(/\\(cdot|times)/g,'*').replace(/_\{(\w)\}/g,'_$1').replace(/\\[dt]?frac/g,'\\frac').replace(/\*\*/g,'^');
+  if(s.includes('|')){let o='',d=0;for(let i=0;i<s.length;i++){if(s[i]!=='|'){o+=s[i];continue}const w=o.trimEnd(),open=!d||/(?:[-+*/^({|]|abs\(|\b(?:ln|log|exp|sqrt|sin|cos|tan|sec|csc|cot|arctan))$/.test(w);o+=open?' abs(':')';d+=open?1:-1}s=o}
+  const grp=i=>{while(s[i]===' ')i++;if(s[i]!=='{'){const m=/^(\\[a-z]+|.?)/.exec(s.slice(i))[0];return[m,i+m.length]}let d=0,j=i;for(;j<s.length;j++){if(s[j]==='{')d++;if(s[j]==='}'&&!--d)break}return[s.slice(i+1,j),j+1]};
+  for(let i,n=0;(i=s.lastIndexOf('\\sqrt['))>=0&&n<50;n++){const j=s.indexOf(']',i),[b,k]=grp(j+1);s=s.slice(0,i)+'(('+b+')^{1/('+s.slice(i+6,j)+')})'+s.slice(k)}
+  for(let i,n=0;(i=s.lastIndexOf('\\frac'))>=0&&n<50;n++){const[a,j]=grp(i+5),[b,k]=grp(j);s=s.slice(0,i)+'(('+a+')/('+b+'))'+s.slice(k)}
+  s=s.replace(/[{\[]/g,'(').replace(/[}\]]/g,')').replace(/\\/g,' ');
+  return s.includes('=')?s.slice(s.lastIndexOf('=')+1):s;
+}
+function parse(src,vars,L){
+  const s=clean(src,L),names=[...vars,...Object.keys(FN),'pi','e','inf'].sort((a,b)=>b.length-a.length),T=[];
+  for(let i=0;i<s.length;){
+    if(/\s/.test(s[i])){i++;continue}
+    const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+    if(m){T.push({k:'n',v:+m[0],t:m[0]});i+=m[0].length;continue}
+    if('+-*/^()!'.includes(s[i])){T.push({k:s[i++]});continue}
+    const w=names.find(n=>s.startsWith(n,i));
+    if(!w)throw s[i]===','?['comma']:vars.length?['var',s[i],vars.map(x=>GR[x]||x).join(', ')]:['num',s[i]];
+    T.push({k:!vars.includes(w)&&FN[w]?'f':'v',t:w});i+=w.length;
+  }
+  if(!T.length)throw['empty'];
+  let i=0;const at=k=>T[i]&&T[i].k===k;
+  const sum=()=>{let a=prod();while(at('+')||at('-')){const o=T[i++].k;a={o,a,b:prod()}}return a};
+  const prod=()=>{let a=un();for(;;){if(at('*')||at('/')){const o=T[i++].k;a={o,a,b:un()}}else if(T[i]&&'nvf('.includes(T[i].k))a={o:'*',a,b:pow()};else return a}};
+  const un=()=>at('-')?(i++,{o:'~',a:un()}):at('+')?(i++,un()):pow();
+  const expo=()=>at('-')?(i++,{o:'~',a:expo()}):at('+')?(i++,expo()):pow();
+  const post=()=>{let a=atom();while(at('!')){i++;a={o:'!',a}}return a};
+  const pow=()=>{const a=post();return at('^')?(i++,{o:'^',a,b:expo()}):a};
+  const atom=()=>{
+    const t=T[i++];if(!t)throw['open'];
+    if(t.k==='n'||t.k==='v')return t;
+    if(t.k==='('){const a=sum();if(!at(')'))throw['par'];i++;return a}
+    if(t.k==='f'){let p;if(at('^')){i++;if(at('-'))throw['inv'];p=atom()}
+      let a;if(at('(')){i++;a=sum();if(!at(')'))throw['par'];i++}else{a=pow();while(t.t!=='sqrt'&&T[i]&&'nv'.includes(T[i].k))a={o:'*',a,b:pow()}}
+      const f={f:t.t,a};return p?{o:'^',a:f,b:p}:f}
+    throw t.k===')'?['par']:['op',t.k]};
+  const r=sum();if(i<T.length)throw['par'];return r;
+}
+const fact=x=>{const k=Math.round(x);if(k<0||k>170||Math.abs(x-k)>1e-9)return NaN;let p=1;for(let i=2;i<=k;i++)p*=i;return p};
+const val=(n,E)=>n.k==='n'?n.v:n.k==='v'?(n.t in E?E[n.t]:n.t==='pi'?Math.PI:n.t==='inf'?1/0:Math.E):n.f?FN[n.f](val(n.a,E)):n.o==='~'?-val(n.a,E):n.o==='!'?fact(val(n.a,E)):(a=>b=>({'+':a+b,'-':a-b,'*':a*b,'/':a/b,'^':a**b})[n.o])(val(n.a,E))(val(n.b,E));
+const pos=n=>n.o==='~'?n.a:(n.o==='*'||n.o==='/')&&(a=>a&&{...n,a})(pos(n.a)); // 去掉最前面的負號，沒有負號時回傳 false
+function tex(n){
+  if(n.o==='*'||n.o==='/'){const p=pos(n);if(p)return'-'+tex(p)}
+  const par=x=>`\\left(${tex(x)}\\right)`,P=x=>x.o==='+'||x.o==='-'||x.o==='~'?1:x.o==='*'?2:3;
+  if(n.k==='n')return n.t;
+  if(n.o==='!')return(n.a.k?tex(n.a):par(n.a))+'!';
+  if(n.k==='v')return n.t==='pi'?'\\pi ':n.t==='inf'?'\\infty ':GR[n.t]?gr(n.t)+' ':n.t;
+  if(n.f)return n.f==='abs'?`\\left|${tex(n.a)}\\right|`:n.f==='sqrt'?`\\sqrt{${tex(n.a)}}`:n.f==='exp'?`e^{${tex(n.a)}}`:`\\${n.f}${par(n.a)}`;
+  if(n.o==='~')return'-'+(P(n.a)<2?par(n.a):tex(n.a));
+  if(n.o==='/')return`\\frac{${tex(n.a)}}{${tex(n.b)}}`;
+  if(n.o==='^')return n.a.f&&!['sqrt','exp','abs'].includes(n.a.f)?`\\${n.a.f}^{${tex(n.b)}}${par(n.a.a)}`:(n.a.k?tex(n.a):par(n.a))+`^{${tex(n.b)}}`;
+  if(n.o==='*'){const a=P(n.a)<2?par(n.a):tex(n.a),b=P(n.b)<2?par(n.b):tex(n.b);return a+(/^[\d-]/.test(b)||/^\\frac/.test(b)&&/\d$/.test(a)?'\\cdot ':'\\,')+b}
+  return tex(n.a)+n.o+(n.b.o==='~'||n.o==='-'&&P(n.b)<2?par(n.b):tex(n.b));
+}
+const vars=q=>q.v?q.v.split(' '):[];
+function sample(q){if(q.env&&!q.ed)return q.env();const E=q.env?q.env():{};for(const v of vars(q))if(!(v in E))E[v]=R(.4,1.9);return E}
+const free=n=>!!n&&(n.k==='v'?n.t!=='pi'&&n.t!=='e'&&n.t!=='inf':free(n.a)||free(n.b)); // 答案裡有沒有變數
+function same(u,a,q,tol,k=1){let n=0;const fl=!free(a)&&Math.abs(val(a,{}))>1e-12?0:1e-6;for(let j=0;j<90&&n<12;j++){const E=sample(q),x=val(u,E),y=k*val(a,E);if(!isFinite(x)||!isFinite(y))continue;n++;if(Math.abs(x-y)>tol*Math.max(Math.abs(y),fl))return false}return n>=6}
+const upTo=(u,a,q,k=1)=>{let n=0,c;for(let j=0;j<120&&n<12;j++){const E={...sample(q),C:.7},y=k*val(a,E),d=val(u,E)-y;if(!isFinite(d))continue;c??=d;n++;if(Math.abs(d-c)>1e-6*Math.max(1,Math.abs(y),Math.abs(c)))return false}return n>=6}; // 不定積分：只差常數就算對
+function judge(id,i,s,L){ // 回傳 {ok,m:[訊息代碼,...]}
+  const q=Q[id],b=q.in[i],no=(...m)=>({ok:false,m});
+  if(!s.trim())return no(b.sel?'sel':'empty');
+  if(b.sel)return s===b.a?{ok:true,m:['ok']}:no(q.sg?'sign':'no');
+  const pc=/^\$\+/.test(loc(b.u||''));let u;try{u=parse(s,pc?[...vars(q),'C']:vars(q),L)}catch(e){return no(...(Array.isArray(e)?e:['no']))}
+  if(pc){const a=parse(b.a,vars(q));return upTo(u,a,q)?{ok:true,m:['ok']}:no(upTo(u,a,q,-1)?'neg':'no')}
+  const a=parse(b.a,vars(q)),num=!free(a),y=num?val(a,{}):0,tol=b.tol||q.tol||(num&&!Number.isInteger(+y.toFixed(9))?1e-3:1e-6);
+  if(num&&!isFinite(y)){const x=free(u)?0:val(u,{});return x===y?{ok:true,m:['ok']}:no(x===-y?'neg':'no')}
+  if(same(u,a,q,tol))return{ok:true,m:['ok']};
+  const w=(q.w?.[i]||[]).findIndex(([e])=>{const x=parse(e,vars(q));return val(x,sample(q))===0?same({o:'+',a:u,b:{k:'n',v:1}},{k:'n',v:1},q,1e-6):same(u,x,q,1e-6)});
+  if(w>=0)return no('w',w);
+  return no(same(u,a,q,tol,-1)?'neg':'no');
+}
+
+// 畫面
+const $=i=>document.getElementById(i),KEY='calc3-v1',OLD='ch14-5-v2';
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const K=(t,d)=>{try{return katex.renderToString(t,{displayMode:!!d,throwOnError:false})}catch{return esc(t)}};
+const M=s=>String(s).split(/(\$\$[^$]+\$\$|(?<!\\)\$(?:\\\$|[^$])+\$)/).map(p=>p.startsWith('$$')?`<span class="math" style="display:block">${K(p.slice(2,-2),1)}</span>`:p[0]==='$'?K(p.slice(1,-1)):esc(p.replace(/\\\$/g,'$'))).join('');
+let S={set:'class-05-09',sec:'1.5',lang:/^zh/i.test(navigator.language)?'zh':'en',pad:null,q:{}}; // q[id]={v:LaTeX 作答,r:判定,h:已開提示數,a:是否看簡答}
+const U=()=>UI[S.lang],en=()=>S.lang==='en';
+const pick=(b)=>{if(b&&typeof b==='object')return b[S.lang];let z='',e=null;for(const p of b.split(/(\$[^$]*\$)/)){const k=e===null&&p[0]!=='$'?p.indexOf('|'):-1;if(k>=0){z+=p.slice(0,k);e=p.slice(k+1)}else if(e===null)z+=p;else e+=p}return en()&&e!==null?e:z}; // 「中文|English」，$ 裡的 | 不算
+const at=(s,l,f)=>{const o=S.lang;S.lang=l;try{return f(s)}finally{S.lang=o}};
+const loc=s=>s&&typeof s==='object'?s[S.lang]:s.replace(/\[\[([\s\S]*?)\]\]/g,(_,b)=>pick(b));
+const locQ=s=>at(s,'en',loc),pickQ=s=>at(s,'en',pick); // 題目、作答欄標示、選項在兩種介面都用英文
+const label=b=>{const l=locQ(b.l);return!l?'\\text{Answer} =':b.sel||/(=|\\approx)$/.test(l)||/^\\text\{\([a-z]+\)\}$/.test(l)?l:l+(l.includes('=')?':':' =')};
+const ANS=(q,b)=>{ // 由正解排出簡答
+  const l=locQ(b.l);if(b.sel)return`$${l}$${': '}${esc(pickQ(b.sel[+b.a]))}`;
+  const a=parse(b.a,vars(q)),t=tex(a),n=q.tol&&!free(a)&&!a.k&&!(a.o==='~'&&a.a.k)?`\\approx${+val(a,{}).toPrecision(5)}`:'';
+  return`$${!l?'':/(=|\\approx)$/.test(l)?l:l+(l.includes('=')?':\\ ':'=')}${t}${n}$${b.u?' '+locQ(b.u):''}`};
+const tx={p:id=>locQ(Q[id].p),h:id=>Q[id].h.map(loc),s:id=>Q[id].s?loc(Q[id].s):Q[id].in.map(b=>ANS(Q[id],b)).join(en()?', ':'，'),
+ m:(id,i,[c,...a])=>{if(c==='w')return M(loc(Q[id].w[i][a[0]][1]));const t=U().m[c];return esc(typeof t==='function'?t(...a):t)}};
+const rec=id=>S.q[id]??={v:[],r:[],h:0,a:0,...(Q[id].ev&&{e:Q[id].ev})};
+// 老師的修改：BAKED 是已更新到學生版的部分
+const BASEQ={},BASES={...SUM};for(const k in Q)BASEQ[k]={...Q[k]};
+const BAKED=(()=>{try{return JSON.parse($('edits').textContent)||{}}catch{return{}}})();
+const okEdit=(k,e)=>{const tw=t=>t&&typeof t.zh==='string'&&typeof t.en==='string',L=(a,f)=>Array.isArray(a)&&a.every(f);try{
+  if(k.startsWith('sum-'))return !!BASES[k.slice(4)]&&L(e.b,r=>L(r,tw)&&r.length===2)&&L(e.n,tw)&&(!e.tb||L(e.tb,w=>L(w,c=>tw(c)||/^@k\d+$/.test(c)&&!!FIG[c.slice(1)])));
+  if(!BASEQ[k]||!tw(e.p)||!tw(e.s)||!L(e.h,tw)||!e.h.length||typeof e.v!=='string'||e.tb&&!L(e.tb,w=>L(w,tw))||!e.in?.length)return false;
+  return L(e.in,b=>tw(b.l)&&tw(b.u)&&typeof b.a==='string'&&(b.sel?L(b.sel,tw)&&!!b.sel[b.a]:!!parse(b.a,vars(e))))}catch{return false}};
+function put(k,e){ // 套用一處修改；e 是 null 時還原
+  if(k.startsWith('sum-')){SUM[k.slice(4)]=e||BASES[k.slice(4)];return}
+  const q=Q[k],o=BASEQ[k];for(const x in q)delete q[x];Object.assign(q,o);if(!e)return;
+  const g=JSON.stringify([e.v,e.in.map(b=>[b.a,b.sel])]);let h=7;for(const c of g)h=(h*31+c.charCodeAt())|0;
+  Object.assign(q,{p:e.p,v:e.v,in:e.in.map(b=>({...b,u:b.u.zh||b.u.en?b.u:''})),h:e.h,s:e.s.zh||e.s.en?e.s:undefined,tb:e.tb,nf:e.nf,ed:1,ev:h||1,w:o.w&&Object.fromEntries(e.in.map((b,i)=>[i,o.in[i]?.a===b.a&&!b.sel&&o.w[i]||[]]))})}
+const fresh=id=>{const r=S.q[id],g=Q[id]?.ev||0;if(!r||(r.e||0)===g)return;r.e=g;r.r=[];if(Q[id])r.v=Q[id].in.map((b,i)=>b.sel?'':r.v[i]||'')}; // 答案改過的題目重新批改
+const hasFig=id=>FIG[id]&&!Q[id].nf;
+const HOST=window.HOST; // 有登入系統的網站才有；作答紀錄存在伺服器，瀏覽器只記住語言和章節
+const save=()=>{try{localStorage.setItem(HOST?'calc-ui':KEY,JSON.stringify(HOST?{...S,q:{}}:S))}catch{}};
+function migrate(o){ // 舊版只有 14.5 一節，題號前面加上節次
+  if(!o?.q||o.sec)return o;const q={};
+  for(const k in o.q){const n='14.5-'+k,r=o.q[k];if(Q[n]&&r?.v)q[n]={...r,v:r.v.map(v=>({up:'0',down:'1'})[v]??v)}}
+  return{...o,sec:'14.5',q}}
+const good=o=>o?.q&&SECS[o.set]?.includes(o.sec)&&UI[o.lang];
+const done=id=>Q[id].in.every((_,i)=>S.q[id]?.r[i]?.ok);
+const toc=()=>SECS[S.set].filter(k=>crs(k)===crs(S.sec)); // 目前課程的章節
+const cur18=()=>list(S.sec,S.set);
+const count=sec=>{const L=list(sec,S.set);return[L.filter(done).length,L.length]};
+function tree(){
+  const L=cur18(),t=U(),ch={};let a=0,A=0;
+  for(const k of toc()){const[n,N]=count(k);a+=n;A+=N;(ch['c'+k.split('.')[0]]??=[]).push(`<button data-sec="${k}" class="${n===N?'ok':''}" ${k===S.sec?'aria-current="true"':''} aria-label="${esc(t.sc(k+' '+ttl(k),n,N))}" title="${esc(ttl(k))}">${secName(k)}<small>${n}/${N}</small></button>`)}
+  $('secs').innerHTML=Object.values(ch).map(x=>`<div>${x.join('')}</div>`).join('');
+  $('tree').innerHTML=Object.keys(LV.zh).map(l=>`<div class="lv"><b>${l}</b><div>${L.filter(i=>Q[i].lv===l).map(i=>{const r=S.q[i],c=done(i)?'ok':r?.r.some(Boolean)?'no':'';return`<button class="${c} ${r?.a?'seen':''} ${S.m?.st?.[i]?'st':''}" data-go="${i}" aria-label="${t.q(Q[i].no,c)}${S.m?.st?.[i]?tt('，已標記星號',', starred'):''}">${Q[i].no}</button>`}).join('')}</div></div>`).join('');
+  $('sum').textContent=t.sum(...count(S.sec),a,A);
+  for(const k in SECS)$(k).setAttribute('aria-pressed',k===S.set);
+  for(const k in SECS)$(k).hidden=!CRS[k][crs(S.sec)];document.querySelectorAll('[data-crs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.crs===crs(S.sec)));
+}
+const ICON='<svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="24" height="18" rx="3"/><path d="M6 6h.01M10.7 6h.01M15.3 6h.01M20 6h.01M6 10h.01M10.7 10h.01M15.3 10h.01M20 10h.01M8 14.5h10"/></svg>';
+const AXES='<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 14V2.5M13 14l10 5.5M13 14L3 19.5M10.8 4.7L13 2.5l2.2 2.2"/><path d="M7 11c0-3 12-3 12 0s-12 3-12 0zM7 11c0 5 2.5 9.500 6 9.500s6-4.500 6-9.500"/></svg>';
+const HAS=!!window.MathfieldElement;
+function card(id){
+  const q=Q[id],r=rec(id),t=U();
+  return`<article id="q${id}" data-q="${id}"><h3>${hasFig(id)?`<button class="fig" type="button" data-fig aria-expanded="false" aria-label="${esc(t.fig(q.no))}" title="${esc(t.fig(q.no))}">${AXES}</button>`:''}<span>${q.no}</span>${starBtn(id)}</h3><div><p lang="en">${M(tx.p(id))}</p><div class="figs" hidden></div>`+
+  (q.tb?`<div class="scroll"><table class="g">${q.tb.map((w,i)=>`<tr>${w.map(c=>i?`<td>${M(locQ(c))}</td>`:`<th>${M(locQ(c))}</th>`).join('')}</tr>`).join('')}</table></div>`:'')+
+  q.in.map((b,i)=>{const n=`i${id}-${i}`;return`<div class="row" data-i="${i}"><label for="${n}">${K(label(b))}</label>${b.sel?`<select id="${n}"><option value="">${t.pick}</option>${b.sel.map((o,j)=>`<option value="${j}" ${String(j)===r.v[i]?'selected':''}>${esc(pickQ(o))}</option>`).join('')}</select>`:`<math-field id="${n}" aria-label="${t.ans} ${q.no}-${i+1}" math-virtual-keyboard-policy="manual"></math-field><button class="kb" type="button" aria-label="${t.kb}" aria-expanded="false">${ICON}</button>`}<span class="u">${M(locQ(b.u||''))}</span><div class="fb" aria-live="polite"></div></div>`}).join('')+
+  `<div class="act"><button class="go" data-act="go">${t.go}</button><button data-act="h"></button><button data-act="a"></button><button type="button" data-x="note"></button>${teach()?`<button class="edb" data-act="ed">${tt('編輯','Edit')}</button>${DR[id]?`<span class="tag">${tt('已改過','Edited')}</span>`:''}`:''}</div><div class="box hb" hidden></div><div class="box ab" hidden></div><div class="box nb" hidden></div></div></article>`;
+}
+// 打字時自動轉換的字串；偏導數可打 wx 或 w_x
+const SHORT={abs:'\\left|#?\\right|',sqrt:'\\sqrt{#?}',theta:'\\theta',pi:'\\pi',exp:'e^{#?}','*':'\\cdot',inf:'\\infty',infty:'\\infty',oo:'\\infty'};
+for(const f of['sin','cos','tan','sec','csc','cot','arctan','arcsin','arccos','ln','log'])SHORT[f]='\\'+f;
+function wire(id){ // 設定一題的數學輸入框
+  Q[id].in.forEach((b,i)=>{if(b.sel||!HAS)return;const f=$(`i${id}-${i}`),k={...SHORT};
+    for(const v of vars(Q[id]))if(v.includes('_'))k[v.replace('_','')]=v;else if(GR[v])k[v]='\\'+v;
+    f.menuItems=[];f.inlineShortcuts=k;f.smartFence=true;f.smartMode=false;f.smartSuperscript=false;
+    f.setValue(rec(id).v[i]||'',{silenceNotifications:true})})
+}
+function paint(id){ // 更新一題的回饋、提示、簡答
+  const el=$('q'+id);if(!el)return;marks(id,el);const r=rec(id),t=U(),H=tx.h(id);
+  el.querySelectorAll('.row').forEach((w,i)=>{const j=r.r[i];w.className='row'+(j?j.ok?' ok':' no':'');w.querySelector('.fb').innerHTML=j?tx.m(id,i,j.m):''});
+  el.querySelector('[data-act=h]').textContent=t.h[!r.h?0:r.h<H.length?1:2];
+  el.querySelector('[data-act=a]').textContent=t.a[r.a?1:0];
+  const hb=el.querySelector('.hb'),ab=el.querySelector('.ab');
+  hb.hidden=!r.h;hb.innerHTML=H.slice(0,r.h).map(x=>`<p>${M(x)}</p>`).join('');
+  ab.hidden=!r.a;ab.innerHTML=`<p>${t.s}${M(tx.s(id))}</p>`;
+}
+// 數學鍵盤。i 插入的 LaTeX，c 指令
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+let cur=null; // 目前的輸入框
+const padOn=()=>S.pad??TOUCH;
+function sink(){ // 鍵盤開著時不叫出手機內建鍵盤，收起後可直接打字
+  document.querySelectorAll('math-field').forEach(f=>f.shadowRoot?.querySelector('[part=keyboard-sink]')?.setAttribute('inputmode',padOn()?'none':'text'))}
+function pad(){
+  const p=$('pad'),on=!!cur?.isConnected&&padOn(),t=U();
+  document.querySelectorAll('.kb').forEach(b=>b.setAttribute('aria-expanded',on&&b.parentElement.contains(cur)));
+  p.hidden=!on;document.body.style.paddingBottom='';if(!on)return;
+  const id=cur.closest('article').dataset.q,V=vars(Q[id]),i=(l,x)=>`<button type="button" tabindex="-1" data-i="${esc(x)}" aria-label="${esc(l)}">${K(l)}</button>`,c=(l,x)=>`<button type="button" tabindex="-1" data-c="${x}" aria-label="${t.k[x]||l}">${l}</button>`,row=(k,cl='')=>`<div class="${cl}">${k.join('')}</div>`;
+  const v=V.map(x=>i(gr(x),gr(x))),half=v.length>6?Math.ceil(v.length/2):v.length,n=x=>[...x].map(d=>i(d,d)),sym=V.some(x=>x.includes('_'));
+  const trig=['sin','cos','tan',...['sec','csc','cot','arcsin','arccos','arctan'].filter(f=>Q[id].in.some(b=>b.a.includes(f))),'ln'].map(f=>i('\\'+f,'\\'+f+'\\left(#?\\right)'));
+  p.setAttribute('aria-label',t.kb);
+  p.innerHTML=(v.length?row(v.slice(0,half)):'')+(half<v.length?row(v.slice(half)):'')+(sym?'':row([...trig,i('\\pi','\\pi'),i('e^{\\square}','e^{#?}'),i('\\sqrt{\\square}','\\sqrt{#?}'),i('\\square^2','#@^2'),i('\\square^{\\square}','#@^{#?}'),...(Q[id].in.some(b=>b.a.includes('abs('))?[i('|\\square|','\\left|#?\\right|')]:[]),...(/^11\./.test(id)||Q[id].in.some(b=>b.a.includes('!'))?[i('\\square!','#@!')]:[]),...(/^(11\.|2\.[236]-|4\.4-)/.test(id)?[i('\\infty','\\infty ')]:[])],'fn'))+
+   row([...n('789'),i('\\frac{\\square}{\\square}','\\frac{#@}{#?}'),i('(','('),i(')',')')])+
+   row([...n('456'),i('\\times','\\cdot '),c('◀','left'),c('▶','right')])+
+   row([...n('123'),i('-','-'),i('+','+'),c('⌫','del')])+
+   row([i('0','0'),i('.','.'),c(U().k.clr,'clr'),c(t.hide,'hide'),c(t.go,'go')],'end');
+  document.body.style.paddingBottom=p.offsetHeight+'px';
+  const b=cur.closest('.row').getBoundingClientRect(),top=innerHeight-p.offsetHeight-12;if(b.bottom>top)scrollBy(0,b.bottom-top);
+}
+let armed=false; // 點輸入框時鍵盤才彈出，同一次點擊不能算成按鍵
+$('pad').addEventListener('pointerdown',e=>{armed=true;e.preventDefault()}); // 不搶走輸入框的焦點
+$('pad').addEventListener('mousedown',e=>e.preventDefault());
+$('pad').addEventListener('click',e=>{
+  e.stopPropagation();const b=e.target.closest('button'),f=cur,hit=armed;armed=false;if(!b||!f||!hit)return;const c=b.dataset.c;
+  if(b.dataset.i)f.insert(b.dataset.i,{focus:true,insertionMode:'replaceSelection',selectionMode:'placeholder',format:'latex'});
+  else if(c==='left')f.executeCommand('moveToPreviousChar');else if(c==='right')f.executeCommand('moveToNextChar');
+  else if(c==='del')f.executeCommand('deleteBackward');else if(c==='clr')f.executeCommand('deleteAll');
+  else if(c==='go')return check(f.closest('article').dataset.q);
+  else if(c==='hide'){S.pad=false;save();sink();pad();return}
+  typed(f)});
+function draw(){
+  const L=cur18(),t=U();cur=null;
+  document.documentElement.lang=en()?'en':'zh-Hant';
+  $('h1').textContent=document.title=t.h1(crs(S.sec));$('crs').setAttribute('aria-label',t.crs);document.querySelectorAll('[data-crs]').forEach(b=>b.textContent=t.cn(b.dataset.crs));$('sec').textContent=(S.sec==='W1'?'':S.sec+' ')+ttl(S.sec);$('secs').setAttribute('aria-label',t.secs);$('how').textContent=t.how;$('howto').innerHTML=t.howto();$('foot').textContent=t.foot+(HOST?t.fh:t.fl);$('clear').hidden=!!HOST;HOST?.bar(en());
+  $('clear').textContent=t.clear;delete $('clear').dataset.sure;$('grp').setAttribute('aria-label',t.cg);
+  Object.keys(SECS).forEach((k,i)=>$(k).textContent=t.c[i]);
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $('list').innerHTML=(HAS?'':`<p class="box">${t.lib}</p>`)+Object.keys(LV.zh).map(l=>`<h2>${t.lv(l)}</h2><p>${LV[S.lang][l]}</p>`+L.filter(i=>Q[i].lv===l).map(card).join('')).join('');
+  const N=toc(),j=N.indexOf(S.sec);$('next').innerHTML=[[j-1,t.prev,''],[j+1,t.next,'r']].map(([k,w,c])=>N[k]?`<button class="${c}" data-sec="${N[k]}">${w}${N[k]==='W1'?'':' '+N[k]} ${esc(ttl(N[k]))}</button>`:'').join('');
+  PLOTS.clear();review();L.forEach(i=>{wire(i);paint(i);if(figOpen.has(i))showFig(i)});sink();pad();tree();mount();view();
+}
+// 繪圖：立體圖用畫家演算法，由遠到近畫小面片
+const PLOTS=new Map(),RGB=[[72,104,240],[236,150,24],[24,160,132],[150,150,176],[208,48,80]];
+const nice=(L)=>{const p=10**Math.floor(Math.log10(L)),m=L/p;return(m<1.5?.5:m<3.5?1:m<7.5?2:5)*p},up=s=>{const p=10**Math.floor(Math.log10(s)+1e-9),m=s/p;return(m<1.5?2:m<3?5:10)*p},num=x=>String(+x.toPrecision(6)).replace('-','−');
+const ink=()=>getComputedStyle(document.body).color.match(/[\d.]+/g).slice(0,3).join();
+function bounds(ps,z0){const lo=[1/0,1/0,1/0],hi=lo.map(x=>-x);for(const p of ps)if(p.every(isFinite))p.forEach((x,i)=>{lo[i]=Math.min(lo[i],x);hi[i]=Math.max(hi[i],x)});
+  for(const i of[0,1,2]){const L=hi[i]-lo[i];if(lo[i]>0&&(lo[i]<=1.2*L||(z0&&i===2)))lo[i]=0;if(hi[i]<0&&-hi[i]<=1.2*L)hi[i]=0;if(hi[i]-lo[i]<1e-6){lo[i]-=.5;hi[i]+=.5}}return[lo,hi]}
+function build(P){ // 算出面片與線段（世界座標）
+  if(P.built)return P.built;const cl=P.clip,ok=p=>p.every(isFinite)&&(!cl||p[2]>=cl[0]&&p[2]<=cl[1]),cut=p=>cl&&!isNaN(p[2])?[p[0],p[1],Math.max(cl[0],Math.min(cl[1],p[2]))]:p,quads=[],lines=[],pts=[],all=[];
+  for(const s of P.s){
+    if(s.f){const g=[];for(let i=0;i<=s.n;i++){g[i]=[];for(let j=0;j<=s.m;j++){const p=s.f(i/s.n,j/s.m);g[i][j]=p;if(ok(p))all.push(p)}}
+      for(let i=0;i<s.n;i++)for(let j=0;j<s.m;j++){const q=[g[i][j],g[i+1][j],g[i+1][j+1],g[i][j+1]];if(q.some(ok)){const w=q.map(cut);if(w.every(ok)){quads.push({q:w,c:s.c});if(cl)all.push(...w)}}}}
+    else if(s.l){for(let i=1;i<s.l.length;i++)if(ok(s.l[i-1])&&ok(s.l[i])){lines.push({q:[s.l[i-1],s.l[i]],c:s.c,ar:s.at?.some(a=>Math.round(a*(s.l.length-1))===i)?1:0});all.push(s.l[i-1],s.l[i])}}
+    else if(s.ar){lines.push({q:s.ar,c:4,ar:1});all.push(...s.ar)}
+    else{pts.push(s.p);all.push(s.p)}}
+  const[lo,hi]=bounds(all,P.z0),L=hi.map((x,i)=>x-lo[i]),k=[1,1,1],w=Math.max(L[0],L[1]);
+  if(Math.min(L[0],L[1])<.3*w&&!P.sq)for(const i of[0,1])k[i]=w/L[i]*Math.max(.5,Math.min(1,L[i]/w*1.6));
+  if(!P.sq&&(L[2]>1.8*w||L[2]<.35*w))k[2]=.9*w/L[2];
+  return P.built={quads,lines,pts,lo,hi,k}}
+function draw3(cv,P){
+  const{quads,lines,pts,lo,hi,k}=build(P),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);
+  const[az,el]=P.view??=[.62,.42],ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el),top=hi.map((x,i)=>x+(x-lo[i])*(P.mini?.1:.26)),c=lo.map((x,i)=>(x+top[i])/2),R=Math.hypot(...lo.map((x,i)=>(top[i]-x)*k[i]))/2,sc=(Math.min(W,H*1.06)/2-(P.mini?0:11))/R,I=ink();
+  const pr=p=>{const x=(p[0]-c[0])*k[0],y=(p[1]-c[1])*k[1],z=(p[2]-c[2])*k[2],f=x*ca+y*sa;return[W/2+(-x*sa+y*ca)*sc,H/2-(z*ce-f*se)*sc,f*ce+z*se]};
+  const items=[],lt=[.35,-.25,.9];
+  for(const o of quads){const v=o.q.map(pr),A=o.q.map(p=>p.map((x,i)=>x*k[i])),a=A[2].map((x,i)=>x-A[0][i]),b=A[3].map((x,i)=>x-A[1][i]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],N=Math.hypot(...n);if(N<1e-12)continue;
+    items.push({v,z:(v[0][2]+v[1][2]+v[2][2]+v[3][2])/4,c:o.c,s:.62+.38*Math.abs(n[0]*lt[0]+n[1]*lt[1]+n[2]*lt[2])/N})}
+  for(const o of lines){const v=o.q.map(pr);items.push({v,z:(v[0][2]+v[1][2])/2+R*.05,l:1,c:o.c,ar:o.ar})}
+  const O=[0,1,2].map(i=>lo[i]<=0&&hi[i]>=0?0:lo[i]),nm=P.ax||['x','y','z'],tag=[];
+  for(const i of[0,1,2]){const E=(hi[i]-lo[i])*.12,a=lo[i]-(lo[i]<0?E*.6:0),b=hi[i]+E*1.4,at=t=>O.map((x,j)=>j===i?t:x);
+    for(let j=0;j<24;j++){const v=[at(a+(b-a)*j/24),at(a+(b-a)*(j+1)/24)].map(pr);items.push({v,z:(v[0][2]+v[1][2])/2,l:1,c:-1,ar:j===23?2:0})}
+    if(P.mini)continue;const e=pr(at(b+E*.9));tag.push([nm[i],e,1]);let st=nice((hi[i]-lo[i])/1.2);const u0=pr(at(0)),u1=pr(at(1)),px=Math.abs(u1[0]-u0[0])/22+Math.abs(u1[1]-u0[1])/15;for(let n=0;n<4&&st*px<1;n++)st=up(st);for(let t=Math.ceil(lo[i]/st-1e-9)*st;t<=hi[i]+1e-9*st;t+=st)if(Math.abs(t-O[i])>st*.1)tag.push([num(Math.abs(t)<1e-9?0:t),pr(at(t)),0])}
+  for(const p of pts){const v=pr(p);items.push({v:[v],z:v[2]+R*.06,pt:1})}
+  items.sort((a,b)=>a.z-b.z);g.lineJoin='round';
+  for(const o of items){const v=o.v;g.beginPath();
+    if(o.pt){g.arc(v[0][0],v[0][1],4.5,0,7);g.fillStyle='rgb(208,48,80)';g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();continue}
+    g.moveTo(v[0][0],v[0][1]);for(let i=1;i<v.length;i++)g.lineTo(v[i][0],v[i][1]);
+    if(o.l){g.strokeStyle=o.c<0?`rgb(${I})`:`rgb(${RGB[o.c]})`;g.lineWidth=o.c<0?1.2:3;g.stroke();if(o.ar)head(g,v[0],v[1],g.strokeStyle,o.ar===2?6:10)}
+    else{g.closePath();const q=RGB[o.c].map(x=>Math.round(x*o.s+255*(1-o.s)*.18));g.fillStyle=`rgba(${q},${o.c===3?.55:.8})`;g.fill();g.strokeStyle=`rgba(${q.map(x=>Math.round(x*.72))},.45)`;g.lineWidth=.6;g.stroke()}}
+  g.textAlign='center';g.textBaseline='middle';for(const[t,v,b]of tag){g.font=b?'italic 17px KaTeX_Math,serif':'12px sans-serif';g.lineWidth=3;g.strokeStyle=getComputedStyle(document.body).backgroundColor;const y=v[1]+(b?0:11);g.strokeText(t,v[0],y);g.fillStyle=`rgb(${I})`;g.fillText(t,v[0],y)}}
+function head(g,a,b,c,s){const t=Math.atan2(b[1]-a[1],b[0]-a[0]);g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-s*Math.cos(t-.42),b[1]-s*Math.sin(t-.42));g.lineTo(b[0]-s*Math.cos(t+.42),b[1]-s*Math.sin(t+.42));g.closePath();g.fillStyle=c;g.fill()}
+function draw2(cv,P){
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);const I=ink();
+  const c1=`rgb(${RGB[4]})`,regs=(P.r||[]).map(r=>{const o=[];for(const e of[t=>[t,0],t=>[1,t],t=>[1-t,1],t=>[0,1-t]])for(let i=0;i<60;i++)o.push(r.m(...e(i/60)));return o}),cs=(P.c||[]).map(f=>Array.from({length:161},(_,i)=>f(i/160)));
+  let[a,b,c,e]=P.b||[1/0,-1/0,1/0,-1/0];if(!P.b){for(const p of[...regs.flat(),...cs.flat(),...(P.p||[]),...(P.ds||[]).flat(),...(P.arr||[]).map(q=>[q[0]+q[2],q[1]+q[3]])])if(isFinite(p[0]+p[1])){a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);e=Math.max(e,p[1])}
+    const w=b-a,h=e-c;if(a>0&&a<=1.2*w)a=0;if(b<0&&-b<=1.2*w)b=0;if(c>0&&c<=1.2*h)c=0;if(e<0&&-e<=1.2*h)e=0}
+  const w=b-a,h=e-c,M0=38;let sx=(W-2*M0)/w,sy=(H-2*M0)/h;if(Math.max(w/h,h/w)<(P.fit?1.5:5))sx=sy=Math.min(sx,sy);
+  const X=x=>W/2+(x-(a+b)/2)*sx,Y=y=>H/2-(y-(c+e)/2)*sy,line=(pts,col,lw)=>{g.beginPath();let on=0;for(const p of pts){if(!isFinite(p[0]+p[1])){on=0;continue}g[on?'lineTo':'moveTo'](X(p[0]),Y(p[1]));on=1}g.strokeStyle=col;g.lineWidth=lw;g.stroke()};
+  if(P.con){const n=70,ok=z=>isFinite(z)&&(!P.clip||z>=P.clip[0]&&z<=P.clip[1]),z=[];let v=[];for(let i=0;i<=n;i++){z[i]=[];for(let j=0;j<=n;j++){z[i][j]=P.con(a+w*i/n,c+h*j/n);if(ok(z[i][j]))v.push(z[i][j])}}v.sort((x,y)=>x-y);
+    const lv=[];for(let i=1;i<12;i++)lv.push(v[Math.floor(v.length*i/12)]);
+    const iso=(l,col,lw)=>{g.beginPath();for(let i=0;i<n;i++)for(let j=0;j<n;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],s=[];if(!q.every(([x,y])=>isFinite(z[x][y])))continue;for(let m=0;m<4;m++){const[A,B]=[q[m],q[(m+1)%4]],za=z[A[0]][A[1]]-l,zb=z[B[0]][B[1]]-l;if(za>0!==zb>0){const t=za/(za-zb);s.push([X(a+w*(A[0]+t*(B[0]-A[0]))/n),Y(c+h*(A[1]+t*(B[1]-A[1]))/n)])}}for(let m=0;m+1<s.length;m+=2){g.moveTo(...s[m]);g.lineTo(...s[m+1])}}g.strokeStyle=col;g.lineWidth=lw;g.stroke()};
+    lv.forEach((l,i)=>iso(l,`rgba(${RGB[0]},${.35+.06*i})`,1.3));if(P.thru)iso(P.con(...P.p[0]),`rgb(${RGB[1]})`,3)}
+  for(const o of regs){g.beginPath();o.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));g.closePath();g.fillStyle=`rgba(${RGB[0]},.28)`;g.fill();if(!P.r.some(r=>r.full))line([...o,o[0]],`rgb(${RGB[0]})`,2)}
+  (P.r||[]).filter(r=>r.full).forEach(r=>{for(const v of[0,1])line(Array.from({length:121},(_,i)=>r.m(i/120,v)),`rgb(${RGB[0]})`,2)});
+  if(P.fld){const m=P.fn||11,D=Math.min(w,h)/m,nx=Math.round(w/D),ny=Math.round(h/D),V=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const x=a+w*(i+.5)/nx,y=c+h*(j+.5)/ny,v=P.fld(x,y);if(v.every(isFinite))V.push([x,y,...v])}
+    const L=P.fm||Math.max(...V.map(v=>Math.hypot(v[2],v[3])))||1,q=`rgb(${RGB[0]})`;for(const[x,y,u,v]of V){const n=Math.hypot(u,v),k=Math.min(n,L)/n/L*D*.95;if(!(n>L*.02))continue;const A=[X(x-u*k/2),Y(y-v*k/2)],B=[X(x+u*k/2),Y(y+v*k/2)];g.beginPath();g.moveTo(...A);g.lineTo(...B);g.strokeStyle=q;g.lineWidth=1.4;g.stroke();head(g,A,B,q,Math.min(6,2+Math.hypot(B[0]-A[0],B[1]-A[1])*.28))}}
+  for(const q of P.ds||[]){g.setLineDash([6,5]);line(q,c1,1.5);g.setLineDash([])}
+  cs.forEach((q,i)=>{const col=`rgb(${RGB[1]})`;line(q,col,2.6);for(const t of P.c[i].at||[]){const k=Math.round(t*160),A=q[k-1],B=q[k];head(g,[X(A[0]),Y(A[1])],[X(B[0]),Y(B[1])],col,13)}});
+  const x0=a<=0&&b>=0?0:a,y0=c<=0&&e>=0?0:c,nm=P.ax||['x','y'],c0=`rgb(${I})`,ax=(p,q)=>{g.beginPath();g.moveTo(...p);g.lineTo(...q);g.strokeStyle=c0;g.lineWidth=1.2;g.stroke();head(g,p,q,c0,7)};
+  ax([X(a)-8,Y(y0)],[X(b)+16,Y(y0)]);ax([X(x0),Y(c)+8],[X(x0),Y(e)-16]);
+  const tx=(t,x,y,f,al)=>{g.font=f;g.textAlign=al;g.textBaseline='middle';g.lineWidth=3;g.strokeStyle=getComputedStyle(document.body).backgroundColor;g.strokeText(t,x,y);g.fillStyle=c0;g.fillText(t,x,y)};
+  tx(nm[0],X(b)+22,Y(y0)-9,'italic 17px KaTeX_Math,serif','center');tx(nm[1],X(x0)+11,Y(e)-20,'italic 17px KaTeX_Math,serif','center');
+  for(const[i,l,m]of[[0,a,b],[1,c,e]]){let st=nice((m-l)/2);while(st*(i?sy/18:sx/32)<1)st=up(st);for(let t=Math.ceil(l/st-1e-9)*st;t<=m+1e-9*st;t+=st){if(Math.abs(t-(i?y0:x0))<st*.1)continue;const x=i?X(x0):X(t),y=i?Y(t):Y(y0);g.beginPath();g.moveTo(x-(i?3:0),y-(i?0:3));g.lineTo(x+(i?3:0),y+(i?0:3));g.strokeStyle=c0;g.lineWidth=1.2;g.stroke();i?tx(num(t),x-7,y,'12px sans-serif','right'):tx(num(t),x,y+12,'12px sans-serif','center')}}
+  for(const[x,y,u,v]of P.arr||[]){const A=[X(x),Y(y)],B=[X(x+u),Y(y+v)],q=`rgb(${RGB[4]})`;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.strokeStyle=q;g.lineWidth=2.6;g.stroke();head(g,A,B,q,10)}
+  for(const[x,y,l]of P.p||[]){g.beginPath();g.arc(X(x),Y(y),4.5,0,7);g.fillStyle=`rgb(${RGB[4]})`;g.fill();if(l)tx(l,X(x)+9,Y(y)-10,'14px sans-serif','left')}
+  for(const[x,y]of P.o||[]){g.beginPath();g.arc(X(x),Y(y),4.5,0,7);g.fillStyle=getComputedStyle(document.body).backgroundColor;g.fill();g.strokeStyle=`rgb(${RGB[1]})`;g.lineWidth=2;g.stroke()}}
+const redraw=c=>{const P=PLOTS.get(c);if(P)(P.d===3?draw3:draw2)(c,P)};
+function plot(c,P){PLOTS.set(c,P);if(!P.mini)c.style.height=(c.clientWidth<300?250:290)+'px';redraw(c);if(P.d!==3)return;c.classList.add('d3');if(!P.mini)c.tabIndex=0;
+  let l=null,raf=0;const turn=(a,b)=>{P.view[0]+=a;P.view[1]=Math.max(-1.5,Math.min(1.5,P.view[1]+b));raf||=requestAnimationFrame(()=>{raf=0;redraw(c)})};
+  c.addEventListener('pointerdown',e=>{l=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(!l)return;turn((l[0]-e.clientX)*.011,(e.clientY-l[1])*.011);l=[e.clientX,e.clientY]});
+  for(const n of['pointerup','pointercancel'])c.addEventListener(n,()=>l=null);
+  c.addEventListener('keydown',e=>{const v={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(v){e.preventDefault();turn(...v)}})}
+const repaint=()=>PLOTS.forEach((_,c)=>redraw(c));
+addEventListener('resize',repaint);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',repaint);new MutationObserver(repaint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('rv').addEventListener('toggle',()=>requestAnimationFrame(repaint));
+const table=tb=>`<div class="scroll"><table class="g">${tb.map((w,i)=>`<tr>${w.map(c=>i?`<td>${c[0]==='@'?`<canvas data-k="${c.slice(1)}"></canvas>`:M(loc(c))}</td>`:`<th>${M(loc(c))}</th>`).join('')}</tr>`).join('')}</table></div>`;
+const MF=s=>s.split(/(\$\$[^$]+\$\$)/).map(p=>p.startsWith('$$')?`<span class="eq">${p.slice(2,-2).split(/,?\\q?quad(?![a-z])/).map(x=>`<span class="math">${K(x.trim(),1)}</span>`).join('')}</span>`:M(p)).join(''); // 公式並排，放不下就換行
+function review(){ // 本節重點整理
+  const s=SUM[S.sec],t=U();$('rvh').textContent=t.rv;$('rv').open=S.rv!==0;
+  $('rvb').innerHTML=`<div class="key">${s.b.map(([l,x])=>`<p><b>${M(pick(l))}</b>${en()?':':'：'} ${MF(loc(x))}</p>`).join('')}${s.tb?table(s.tb):''}</div><div class="tip"><b>${t.tip}</b><ul>${s.n.map(x=>`<li>${M(loc(x))}</li>`).join('')}</ul></div>${teach()?`<div class="act"><button class="edb" data-act="eds">${tt('編輯重點整理','Edit the summary')}</button>${DR['sum-'+S.sec]?`<span class="tag">${tt('已改過','Edited')}</span>`:''}</div>`:''}`;
+  $('rvb').querySelectorAll('canvas').forEach(c=>{const l=c.closest('tr').cells[0].textContent;c.setAttribute('role','img');c.setAttribute('aria-label',l);plot(c,{...FIG[c.dataset.k]()[0],mini:1})})}
+$('rv').addEventListener('toggle',()=>{const o=$('rv').open?1:0;if(o!==(S.rv??1)){S.rv=o;save()}});
+const get=(id,i)=>{const f=$(`i${id}-${i}`);return Q[id].in[i].sel?f.value:HAS?f.getValue('latex'):''};
+function typed(f){const w=f.closest('.row'),id=w.closest('article').dataset.q,r=rec(id),i=+w.dataset.i,v=get(id,i);if(v===r.v[i])return;r.v[i]=v;r.r[i]=null;paint(id);tree();save()}
+function check(id){const r=rec(id);Q[id].in.forEach((_,i)=>{r.v[i]=get(id,i);r.r[i]=judge(id,i,r.v[i],1)});paint(id);track(id);paint(id);tree();nav();save();HOST?.attempt(id,r.v)}
+const figOpen=new Set(Object.keys(Q).filter(i=>Q[i].fo)); // fo：看圖作答的題目預設打開
+function showFig(id){ // 開關一題的圖形
+  const el=$('q'+id);if(!el||!hasFig(id))return;const on=figOpen.has(id),w=el.querySelector('.figs'),t=U();el.querySelector('.fig').setAttribute('aria-expanded',on);w.hidden=!on;w.innerHTML='';if(!on)return;
+  const F=FIG[id](),box=document.createElement('div');w.append(box);
+  F.forEach(p=>{const c=document.createElement('canvas');c.setAttribute('role','img');c.setAttribute('aria-label',t.fig(Q[id].no));box.append(c);plot(c,p)});
+  const s=[F.some(p=>p.d===3)?t.fd:'',F.some(p=>p.sp)?t.fs:'',FNOTE[id]?M(t.ff+`$${FNOTE[id]}$`)+(en()?'.':'。'):''].filter(Boolean).join(en()?' ':'');if(s)w.insertAdjacentHTML('beforeend',`<p>${s}</p>`)}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.x)return xClick(b);
+  if(b.dataset.e)return ED&&!ED.busy&&edClick(b);
+  if(b.id==='tea'){if(!S.teach)teachOn();return}
+  if(b.id==='upd')return update();
+  if((b.dataset.crs||SECS[b.id]||b.dataset.sec||b.id==='stu'||b.id==='clear')&&blocked())return;
+  if(b.dataset.sec||b.dataset.crs||SECS[b.id])NOTE=null;
+  if(b.id==='stu'){if(S.teach){S.teach=0;barMsg='';save();keep(()=>{apply();draw()})}return}
+  if(b.dataset.act==='eds')return openEd('sum-'+S.sec);
+  if(b.dataset.act==='ed')return openEd(b.closest('article').dataset.q);
+  if(b.dataset.crs){const c=+b.dataset.crs;if(c===crs(S.sec))return;(S.at??={})[crs(S.sec)]=S.sec;if(!CRS[S.set][c])S.set='class-05-09';const k=S.at[c];S.sec=CRS[S.set][c].includes(k)?k:CRS[S.set][c][0];go();return}
+  if(SECS[b.id]){const c=crs(S.sec);S.set=b.id;if(!CRS[b.id][c]?.includes(S.sec))S.sec=(CRS[b.id][c]||SECS[b.id])[0];go();return}
+  if(b.dataset.sec){S.sec=b.dataset.sec;go();$('sec').scrollIntoView();$('sec').focus({preventScroll:true});return}
+  if(b.dataset.lang){ // 換語言時停在原本的題目
+    const a=[...document.querySelectorAll('article')].find(x=>x.getBoundingClientRect().bottom>0),y=scrollY>0&&a?a.getBoundingClientRect().top:null,i=a?.id;
+    S.lang=b.dataset.lang;draw();save();if(y!==null)scrollBy(0,$(i).getBoundingClientRect().top-y);document.querySelector(`[data-lang=${S.lang}]`).focus({preventScroll:true});return}
+  if(b.classList.contains('kb')){const f=b.parentElement.querySelector('math-field'),was=b.getAttribute('aria-expanded')==='true';S.pad=!was;cur=f;save();sink();f.focus();pad();return}
+  if(b.dataset.go){const t=$('q'+b.dataset.go);t.scrollIntoView({behavior:calm?'auto':'smooth'});if(!TOUCH)t.querySelector('math-field,select').focus({preventScroll:true});return}
+  if(b.id==='clear'){if(b.dataset.sure){cur18().forEach(i=>delete S.q[i]);delete b.dataset.sure;draw();save()}else{b.dataset.sure=1;b.textContent=U().sure}return}
+  const id=b.closest('article')?.dataset.q;if(!id)return;const r=rec(id);
+  if('fig' in b.dataset){figOpen.has(id)?figOpen.delete(id):figOpen.add(id);if(figOpen.has(id)&&!teach()){me().fg[id]=1;save();award()}return showFig(id)}
+  if(b.dataset.act==='go')return check(id);
+  if(b.dataset.act==='h'){r.h=r.h<Q[id].h.length?r.h+1:0;if(r.h)used(id)}
+  if(b.dataset.act==='a'){r.a=r.a?0:1;if(r.a){used(id,1);HOST?.seen(id)}}
+  paint(id);tree();save();
+});
+document.addEventListener('focusin',e=>{if(e.target.matches('math-field')){if(cur!==e.target){cur=e.target;pad()}}else if(cur&&!$('pad').contains(e.target)&&!e.target.matches('.kb')){cur=null;pad()}});
+document.addEventListener('input',e=>{if(e.target.closest('.row'))typed(e.target)});
+document.addEventListener('keydown',e=>{const f=e.target;if(e.key===' '&&f.matches('math-field')&&/placeholder/.test(f.getValue(f.selection,'latex'))){e.preventDefault();e.stopPropagation()}},true); // 空格不跳出還沒填的根號
+document.addEventListener('keydown',e=>{const f=e.target;if(e.key!=='|'||e.ctrlKey||e.metaKey||!f.matches?.('math-field'))return;e.preventDefault();e.stopPropagation(); // | 開啟或結束絕對值
+  if(f.selectionIsCollapsed){const p=f.position;for(let i=0,q=p;i<6;i++){f.executeCommand('moveAfterParent');if(f.position===q)break;q=f.position;for(let k=q-1;k>=0;k--)if(/^\\left(\||\\vert)[^]*\\right(\||\\vert)$/.test(f.getValue(k,q,'latex')))return}f.position=p}
+  f.insert('\\left|#@\\right|'.replace('#@',f.selectionIsCollapsed?'#?':'#@'),{selectionMode:'placeholder'});f.dispatchEvent(new Event('input',{bubbles:true}))},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('math-field')){e.preventDefault();check(e.target.closest('article').dataset.q)}},true);
+/*EXTRA*/
+/*TEACH*/
+const go=()=>{hash();draw();save()};
+const read=()=>{VIEW=VIEWS.find(v=>location.hash==='#'+v)||'';for(const h of location.hash.slice(1).split('/')){if(SECS[h])S.set=h;const k=h.replace(/^s/,'').replace('-','.');if(BANK[k])S.sec=k}if(!SECS[S.set].includes(S.sec))S.set=Object.keys(SECS).find(k=>SECS[k].includes(S.sec))}; // #class-10-13/s14-5
+const route=()=>{const o=S.set+S.sec+VIEW;read();if(o!==S.set+S.sec+VIEW)draw()};
+addEventListener('hashchange',route);
+function start(d){
+  if(HOST){try{const o=JSON.parse(localStorage.getItem('calc-ui'));if(good(o))S={...S,...o}}catch{}S.q=HOST.q;d=null}
+  else try{const o=JSON.parse(localStorage.getItem(KEY));if(good(o))S={...S,...o};else{const v=migrate(JSON.parse(localStorage.getItem(OLD)));if(good(v)){S={...S,...v};save()}}}catch{}
+  d=migrate(d);if(good(d))S={...S,...d};
+  read();apply();seed();draw();award(1);if(CAN&&S.teach)teachOn()}
+if(HAS){MathfieldElement.fontsDirectory='https://cdn.jsdelivr.net/npm/mathlive@0.105.3/fonts';MathfieldElement.soundsDirectory=null}
+const SRC=()=>{const tag=([e,h])=>h??`<script data-p${['type','id','src'].map(a=>e.hasAttribute(a)?` ${a}="${e.getAttribute(a)}"`:'').join('')}>${e.textContent}<\/script>`,H=PARTS.filter(([e])=>document.head.contains(e)),B=PARTS.filter(([e])=>!document.head.contains(e));
+  return`<!DOCTYPE html>\n<html lang="zh-Hant"><head><meta charset="utf-8">\n<title>${esc(TITLE)}</title>\n${H.map(tag).join('\n')}\n</head><body>\n${B.map(tag).join('\n')}\n</body></html>\n`};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+</script></body></html>

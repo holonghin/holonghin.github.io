@@ -1,0 +1,21 @@
+const CP=(f,s='n=1')=>r`[[用比較審斂法判斷 $${SG(f,s)}$。拿來比較的 $p$ 級數 $\sum\frac1{n^p}$（可差一個常數倍）的 $p$ 是多少？|Use the Direct Comparison Test on $${SG(f,s)}$. What is $p$ for the comparison series $\sum\frac1{n^p}$ (up to a constant multiple)?]]`,CG=(f,s='n=1')=>r`[[用比較審斂法判斷 $${SG(f,s)}$。拿來比較的幾何級數 $\sum r^n$（可差一個常數倍）的公比 $r$ 是多少？|Use the Direct Comparison Test on $${SG(f,s)}$. What is the ratio $r$ of the comparison geometric series $\sum r^n$ (up to a constant multiple)?]]`;
+D('11.4','比較審斂法|The Comparison Tests',[
+[5,'A',r`[[要證明 $${SG(r`\frac n{n^3+1}`)}$ 收斂，可以用哪一個不等式？|Which inequality can be used to show that $${SG(r`\frac n{n^3+1}`)}$ converges?]] (a) $\dfrac n{n^3+1}\ge\dfrac1{n^3+1}$, (b) $\dfrac n{n^3+1}\le\dfrac1n$, (c) $\dfrac n{n^3+1}\le\dfrac1{n^2}$`,'',[[T('選擇|Choice'),2,['(a)','(b)','(c)']]],[r`[[要小於一個收斂的級數。|You need a larger series that converges.]]`]],
+[6,'A',r`[[要證明 $${SG(r`\frac n{n^2+1}`)}$ 發散，可以用哪一個不等式？|Which inequality can be used to show that $${SG(r`\frac n{n^2+1}`)}$ diverges?]] (a) $\dfrac n{n^2+1}\ge\dfrac1{n^2+1}$, (b) $\dfrac n{n^2+1}\le\dfrac1n$, (c) $\dfrac n{n^2+1}\ge\dfrac1{2n}$`,'',[[T('選擇|Choice'),2,['(a)','(b)','(c)']]],[r`[[要大於一個發散的級數。|You need a smaller series that diverges.]]`]],
+[7,'A',CP(r`\frac1{n^3+8}`),'',[['p','3'],[TC,0,CV]],[r`$\dfrac1{n^3+8}<\dfrac1{n^3}$`]],
+[8,'A',CP(r`\frac1{\sqrt n-1}`,'n=2'),'',[['p','1/2'],[TC,1,CV]],[r`$\dfrac1{\sqrt n-1}>\dfrac1{\sqrt n}$`]],
+[9,'A',CP(r`\frac{n+1}{n\sqrt n}`),'',[['p','1/2'],[TC,1,CV]],[r`$\dfrac{n+1}{n\sqrt n}>\dfrac n{n\sqrt n}$`]],
+[10,'A',CP(r`\frac{n-1}{n^3+1}`),'',[['p','2'],[TC,0,CV]],[r`$\dfrac{n-1}{n^3+1}<\dfrac n{n^3}$`]],
+[13,'A',CP(r`\frac1{\ln n}`,'n=2'),'',[['p','1'],[TC,1,CV]],[r`$\ln n<n$`]],
+[11,'A',CG(r`\frac{9^n}{3+10^n}`),'',[['r','9/10'],[TC,0,CV]],[r`$3+10^n>10^n$`]],
+[12,'A',CG(r`\frac{6^n}{5^n-1}`),'',[['r','6/5'],[TC,1,CV]],[r`$5^n-1<5^n$`]],
+[17,'A',CG(r`\frac{1+\cos n}{e^n}`),'',[['r','1/e'],[TC,0,CV]],[r`$0\le1+\cos n\le2$`]],
+[14,'B',CP(r`\frac{n\sin^2n}{1+n^3}`),'',[['p','2'],[TC,0,CV]],[r`$\sin^2n\le1$`]],
+[15,'B',CP(r`\frac{\sqrt[3]n}{\sqrt{n^3+4n+3}}`),'',[['p','7/6'],[TC,0,CV]],[r`$\sqrt{n^3+4n+3}>n^{3/2}$`,r`$\frac13-\frac32=-\frac76$`]],
+[19,'B',CG(r`\frac{4^{n+1}}{3^n-2}`),'',[['r','4/3'],[TC,1,CV]],[r`$\dfrac{4^{n+1}}{3^n-2}>4\left(\dfrac43\right)^n$`]],
+[31,'B',r`[[求最小的整數 $M$，使 $\dfrac{2+\sin n}{n^2}\le\dfrac M{n^2}$ 由 $\sin n\le1$ 直接得到，並判斷 $${SG(r`\frac{2+\sin n}{n^2}`)}$。|Use $\sin n\le1$ to find the integer $M$ in $\dfrac{2+\sin n}{n^2}\le\dfrac M{n^2}$, and decide whether $${SG(r`\frac{2+\sin n}{n^2}`)}$ converges.]]`,'',[['M','3'],[TC,0,CV]],[r`$2+\sin n\le2+1$`]],
+[35,'B',r`[[由 $n!=1\cdot2\cdot3\cdots n\ge2^{n-1}$，把 $${SG(r`\frac1{n!}`)}$ 和幾何級數比較。公比是多少？比較級數的和是多少？|Since $n!=1\cdot2\cdot3\cdots n\ge2^{n-1}$, compare $${SG(r`\frac1{n!}`)}$ with a geometric series. What are the ratio and the sum of that geometric series?]]`,'',[['r','1/2'],[T('比較級數的和|Its sum'),'2'],[TC,0,CV]],[r`$\dfrac1{n!}\le\dfrac1{2^{n-1}}$`]],
+[36,'C',r`[[把 $\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdot\dfrac3n\cdots\dfrac nn$ 的後面各因子都放大成 1，得到 $\dfrac{n!}{n^n}\le\dfrac M{n^p}$（$n\ge2$）。求 $M,p$，並判斷 $${SG(r`\frac{n!}{n^n}`)}$。|In $\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdot\dfrac3n\cdots\dfrac nn$, replace every factor after the second by 1 to get $\dfrac{n!}{n^n}\le\dfrac M{n^p}$ for $n\ge2$. Find $M$ and $p$, and decide whether $${SG(r`\frac{n!}{n^n}`)}$ converges.]]`,'',[['M','2'],['p','2'],[TC,0,CV]],[r`[[只留下 $\frac1n\cdot\frac2n$。|Keep only $\frac1n\cdot\frac2n$.]]`]],
+[41,'C',r`[[用前 10 項的和估計 $${SG(r`\frac1{5+n^5}`)}$。(a) 求 $s_{10}$（四位小數）。(b) 和 $\sum\frac1{n^5}$ 比較，用 $\int_{10}^\infty\frac{dx}{x^5}$ 求誤差上界。|Approximate $${SG(r`\frac1{5+n^5}`)}$ by the sum of the first 10 terms. (a) Find $s_{10}$ to four decimal places. (b) Compare with $\sum\frac1{n^5}$ and bound the error by $\int_{10}^\infty\frac{dx}{x^5}$.]]`,'',[['s_{10}','0.199263'],[r`R_{10}\le`,'1/40000']],[r`$\int_{10}^\infty\frac{dx}{x^5}=\frac1{4\cdot10^4}$`]],
+['P1','C',r`$${SG(r`\frac{\sqrt{n+1}-\sqrt n}{n^p}`)}$ [[在 $p>c$ 時收斂，$p\le c$ 時發散。求 $c$。|converges for $p>c$ and diverges for $p\le c$. Find $c$.]]`,'',[['c','1/2']],[r`$\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}$`,r`$\dfrac1{2\sqrt{n+1}}\le\sqrt{n+1}-\sqrt n\le\dfrac1{2\sqrt n}$`]]
+]);

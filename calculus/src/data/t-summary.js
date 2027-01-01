@@ -1,0 +1,237 @@
+// 每節開頭的重點整理。SUM[節]={b:[[小標,內容],...],tb:表格,n:[提醒,...]}
+// [[中文|English]] 裡只能放 $...$，獨立一行的公式 $$...$$ 要寫在 [[ ]] 外面
+const SUM={
+'10.1':{b:[
+['參數曲線|Parametric curves',r`$x=f(t),\ y=g(t)$[[，$a\le t\le b$。起點是 $(f(a),g(a))$，終點是 $(f(b),g(b))$。|, $a\le t\le b$. The initial point is $(f(a),g(a))$ and the terminal point is $(f(b),g(b))$.]]`],
+['消去參數|Eliminating the parameter',r`[[解出 $t$ 再代入，或用恆等式|Solve for $t$ and substitute, or use an identity:]] $$\cos^2t+\sin^2t=1$$`],
+['圓|Circle',r`[[圓心 $(h,k)$、半徑 $r$，逆時針繞一圈：|Center $(h,k)$, radius $r$, once counterclockwise:]] $$x=h+r\cos t,\quad y=k+r\sin t,\quad 0\le t\le2\pi$$`],
+['線段|Line segment',r`[[從 $(x_1,y_1)$ 到 $(x_2,y_2)$：|From $(x_1,y_1)$ to $(x_2,y_2)$:]] $$x=x_1+(x_2-x_1)t,\quad y=y_1+(y_2-y_1)t,\quad 0\le t\le1$$`]],
+n:[r`[[消去參數後要檢查 $x,y$ 的範圍，曲線可能只占圖形的一部分。|After eliminating the parameter, check the range of $x$ and $y$: the curve may cover only part of the graph.]]`,r`[[代入幾個 $t$ 值判斷方向，並看曲線有沒有重複走。|Plug in a few values of $t$ to find the direction and to see whether the curve repeats.]]`]},
+'10.2':{b:[
+['切線斜率|Slope of the tangent',r`$$\frac{dy}{dx}=\frac{dy/dt}{dx/dt},\qquad \frac{dx}{dt}\neq0$$`],
+['二階導數|Second derivative',r`$$\frac{d^2y}{dx^2}=\frac{\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)}{dx/dt}$$[[大於 0 時凹向上，小於 0 時凹向下。|Positive means concave upward, negative means concave downward.]]`],
+['水平與垂直切線|Horizontal and vertical tangents',r`[[水平：$\frac{dy}{dt}=0$ 且 $\frac{dx}{dt}\neq0$。垂直：$\frac{dx}{dt}=0$ 且 $\frac{dy}{dt}\neq0$。|Horizontal: $\frac{dy}{dt}=0$ and $\frac{dx}{dt}\neq0$. Vertical: $\frac{dx}{dt}=0$ and $\frac{dy}{dt}\neq0$.]]`],
+['面積|Area',r`[[曲線在 $x$ 軸上方且只走一次時，|When the curve lies above the $x$-axis and is traced once,]] $$A=\int y\,dx=\int_\alpha^\beta g(t)\,f'(t)\,dt$$`],
+['弧長|Arc length',r`$$L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt$$`]],
+n:[r`$\dfrac{d^2y}{dx^2}$ [[不等於|is not]] $\dfrac{d^2y/dt^2}{d^2x/dt^2}$[[。|.]]`,r`[[算面積時，$\alpha$ 對應左端、$\beta$ 對應右端，順序顛倒會差一個負號。|For area, $\alpha$ is the $t$-value at the left end and $\beta$ at the right end. Swapping them changes the sign.]]`]},
+'10.3':{b:[
+['座標轉換|Converting coordinates',r`$$x=r\cos\theta,\quad y=r\sin\theta,\qquad r^2=x^2+y^2,\quad \tan\theta=\frac yx$$`],
+['同一點的不同表示|Names for the same point',r`$$(r,\theta)=(r,\theta+2n\pi)=(-r,\theta+(2n+1)\pi)$$`],
+['常見曲線|Common curves',r`[[圓：$r=a$、$r=2a\cos\theta$、$r=2a\sin\theta$。直線：$\theta=\alpha$、$r=a\sec\theta$。心臟線：$r=a(1\pm\cos\theta)$。玫瑰線：$r=a\sin n\theta$。|Circles: $r=a$, $r=2a\cos\theta$, $r=2a\sin\theta$. Lines: $\theta=\alpha$, $r=a\sec\theta$. Cardioids: $r=a(1\pm\cos\theta)$. Roses: $r=a\sin n\theta$.]]`],
+['對稱|Symmetry',r`[[$\theta$ 換成 $-\theta$ 不變：對 $x$ 軸對稱。換成 $\pi-\theta$ 不變：對 $y$ 軸對稱。$r$ 換成 $-r$ 不變：對原點對稱。|Unchanged under $\theta\to-\theta$: about the $x$-axis. Under $\theta\to\pi-\theta$: about the $y$-axis. Under $r\to-r$: about the origin.]]`]],
+n:[r`[[$\tan\theta=\frac yx$ 在一圈內有兩個解，要用點所在的象限決定 $\theta$。|$\tan\theta=\frac yx$ has two solutions in one turn. Use the quadrant of the point to choose $\theta$.]]`,r`[[玫瑰線 $r=a\sin n\theta$ 在 $n$ 為奇數時有 $n$ 瓣，偶數時有 $2n$ 瓣。|The rose $r=a\sin n\theta$ has $n$ loops when $n$ is odd and $2n$ when $n$ is even.]]`]},
+'12.6':{b:[
+['柱面|Cylinders',r`[[方程式缺少一個變數時，曲面沿那個變數的軸平行延伸。|If one variable is missing, the surface extends parallel to the axis of that variable.]]`],
+['截痕|Traces',r`[[令 $x=k$、$y=k$ 或 $z=k$，看截出的曲線來判別曲面。|Set $x=k$, $y=k$ or $z=k$ and identify the curves you get.]]`],
+['二次曲面|Quadric surfaces',r`[[下表的對稱軸都是 $z$ 軸，橢球面除外。|The axis is the $z$-axis in every row except the ellipsoid.]]`]],
+tb:[['[[曲面|Surface]]','[[標準式|Standard form]]','[[圖形|Graph]]'],['[[橢球面|Ellipsoid]]',r`$\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$`,'@k0'],['[[橢圓拋物面|Elliptic paraboloid]]',r`$\frac zc=\frac{x^2}{a^2}+\frac{y^2}{b^2}$`,'@k1'],['[[雙曲拋物面|Hyperbolic paraboloid]]',r`$\frac zc=\frac{x^2}{a^2}-\frac{y^2}{b^2}$`,'@k2'],['[[錐面|Cone]]',r`$\frac{z^2}{c^2}=\frac{x^2}{a^2}+\frac{y^2}{b^2}$`,'@k3'],['[[單葉雙曲面|One-sheet hyperboloid]]',r`$\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$`,'@k4'],['[[雙葉雙曲面|Two-sheet hyperboloid]]',r`$-\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$`,'@k5']],
+n:[r`[[有一次項時先配方，再和標準式比較。|Complete the square first when there are linear terms, then compare with the standard forms.]]`,r`[[等號右邊化成 1 後，一個負號是單葉，兩個負號是雙葉；負號（或正號）單獨出現的那個變數決定對稱軸。|With 1 on the right side, one minus sign means one sheet and two mean two sheets. The variable whose sign differs from the other two gives the axis.]]`]},
+'14.1':{b:[
+['定義域|Domain',r`[[偶次根號內 $\ge0$，分母 $\neq0$，對數內 $>0$，並同時滿足所有條件。|Even roots need a radicand $\ge0$, denominators must be $\neq0$, logarithms need an input $>0$. All conditions must hold together.]]`],
+['圖形|Graph',r`$z=f(x,y)$ [[是 $\mathbb R^3$ 中的曲面。|is a surface in $\mathbb R^3$.]]`],
+['等高線|Level curves',r`$f(x,y)=k$[[，畫在 $xy$ 平面上。通過 $(a,b)$ 的那一條是 $f(x,y)=f(a,b)$。|, drawn in the $xy$-plane. The one through $(a,b)$ is $f(x,y)=f(a,b)$.]]`],
+['等值面|Level surfaces',r`[[三變數函數看|For three variables, use]] $f(x,y,z)=k$[[。|.]]`]],
+n:[r`[[不同 $k$ 的等高線不會相交。$k$ 等距時，等高線越密的地方越陡。|Level curves for different $k$ never cross. For equally spaced $k$, the surface is steeper where the curves are closer together.]]`,r`[[注意邊界要不要包含：$\ge$ 含邊界，$>$ 不含。|Check whether the boundary belongs to the domain: $\ge$ includes it, $>$ does not.]]`]},
+'14.2':{b:[
+['證明極限不存在|Showing a limit does not exist',r`[[找兩條趨近 $(a,b)$ 的路徑，得到不同的極限。常試 $x$ 軸、$y$ 軸、$y=mx$、$y=x^2$、$x=y^2$。|Find two paths to $(a,b)$ that give different limits. Try the axes, $y=mx$, $y=x^2$ and $x=y^2$.]]`],
+['證明極限存在|Showing a limit exists',r`[[連續就直接代入；否則先約分或有理化，或用夾擠定理：|Substitute if the function is continuous. Otherwise cancel, rationalize, or use the Squeeze Theorem:]] $$|f(x,y)-L|\le g(x,y)\to0\ \Rightarrow\ f(x,y)\to L$$`],
+['極座標|Polar coordinates',r`[[在原點令 $x=r\cos\theta,\ y=r\sin\theta$，再令 $r\to0^+$。|At the origin, put $x=r\cos\theta,\ y=r\sin\theta$ and let $r\to0^+$.]]`],
+['連續|Continuity',r`$$\lim_{(x,y)\to(a,b)}f(x,y)=f(a,b)$$`]],
+n:[r`[[沿所有直線的極限都相同，仍不能保證極限存在。|Equal limits along every line still do not prove that the limit exists.]]`,r`[[用極座標時，界限必須與 $\theta$ 無關，例如 $|f|\le2r$。|With polar coordinates, the bound must not depend on $\theta$, for example $|f|\le2r$.]]`,r`[[常用不等式：|Useful bounds:]] $|x|\le\sqrt{x^2+y^2}$, $\dfrac{x^2}{x^2+y^2}\le1$`]},
+'14.3':{b:[
+['定義|Definition',r`$$f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h,\qquad f_y(a,b)=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}h$$`],
+['計算|Computing',r`[[求 $f_x$ 時把 $y$ 當常數，求 $f_y$ 時把 $x$ 當常數。|Hold $y$ constant for $f_x$ and hold $x$ constant for $f_y$.]]`],
+['意義|Meaning',r`[[$f_x(a,b)$ 是曲面沿 $x$ 方向的切線斜率，也就是 $y$ 固定時的變化率。|$f_x(a,b)$ is the slope of the surface in the $x$-direction, the rate of change with $y$ fixed.]]`],
+['高階偏導數|Higher derivatives',r`$$f_{xy}=(f_x)_y=\frac{\partial^2f}{\partial y\,\partial x}$$`],
+["Clairaut 定理|Clairaut's Theorem",r`[[若 $f_{xy}$ 與 $f_{yx}$ 在 $(a,b)$ 附近都連續，則 $f_{xy}(a,b)=f_{yx}(a,b)$。|If $f_{xy}$ and $f_{yx}$ are both continuous near $(a,b)$, then $f_{xy}(a,b)=f_{yx}(a,b)$.]]`]],
+n:[r`[[分段定義的函數在接點要用極限定義求偏導數。|For a piecewise function, use the limit definition at the special point.]]`,r`[[偏導數都存在，不代表函數連續。|Having both partial derivatives does not make a function continuous.]]`]},
+'14.4':{b:[
+['切平面|Tangent plane',r`$$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$$`],
+['線性逼近|Linear approximation',r`[[在 $(a,b)$ 附近 $f(x,y)\approx L(x,y)$，其中 $L$ 就是切平面的右邊。|Near $(a,b)$, $f(x,y)\approx L(x,y)$, where $L$ is the right side of the tangent plane equation.]]`],
+['全微分|Differential',r`$$dz=f_x\,dx+f_y\,dy,\qquad \Delta z=f(a+\Delta x,b+\Delta y)-f(a,b)\approx dz$$`],
+['可微|Differentiability',r`[[若 $f_x,f_y$ 在 $(a,b)$ 附近存在且在 $(a,b)$ 連續，則 $f$ 在 $(a,b)$ 可微。|If $f_x$ and $f_y$ exist near $(a,b)$ and are continuous at $(a,b)$, then $f$ is differentiable at $(a,b)$.]]`]],
+n:[r`[[可微 $\Rightarrow$ 連續，而且偏導數存在。反過來不成立。|Differentiable $\Rightarrow$ continuous with both partial derivatives. The converse is false.]]`,r`[[估計最大誤差時，每一項取絕對值再相加。|For a maximum error, add the absolute values of the terms.]]`]},
+'14.5':{b:[
+['一個自變數|One independent variable',r`$z=f(x,y)$, $x=x(t)$, $y=y(t)$ $$\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}$$`],
+['兩個自變數|Two independent variables',r`$x=x(s,t)$, $y=y(s,t)$ $$\frac{\partial z}{\partial s}=\frac{\partial z}{\partial x}\frac{\partial x}{\partial s}+\frac{\partial z}{\partial y}\frac{\partial y}{\partial s}$$`],
+['樹狀圖|Tree diagram',r`[[每條路徑把導數相乘，再把所有路徑相加。|Multiply the derivatives along each path, then add all the paths.]]`],
+['隱函數微分|Implicit differentiation',r`$F(x,y)=0$[[ 或 |  or ]]$F(x,y,z)=0$ $$\frac{dy}{dx}=-\frac{F_x}{F_y},\qquad \frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\quad \frac{\partial z}{\partial y}=-\frac{F_y}{F_z}$$`]],
+n:[r`[[$f$ 的偏導數要在中間變數的值上取值。|Evaluate the partial derivatives of $f$ at the values of the intermediate variables.]]`,r`[[求二階導數時，$z_x$ 與 $z_y$ 仍是 $x,y$ 的函數，要再用一次連鎖律。|For second derivatives, $z_x$ and $z_y$ still depend on $x$ and $y$, so apply the Chain Rule again.]]`]},
+'14.6':{b:[
+['梯度|Gradient',r`$$\nabla f=\langle f_x,\,f_y\rangle,\qquad \nabla f=\langle f_x,\,f_y,\,f_z\rangle$$`],
+['方向導數|Directional derivative',r`[[$f$ 可微、$\mathbf u$ 是單位向量時，|For differentiable $f$ and a unit vector $\mathbf u$,]] $$D_{\mathbf u}f=\nabla f\cdot\mathbf u=|\nabla f|\cos\theta$$`],
+['最大變化率|Maximum rate of change',r`[[最大值是 $|\nabla f|$，方向是 $\nabla f$；最小值是 $-|\nabla f|$，方向是 $-\nabla f$。|The maximum is $|\nabla f|$ in the direction of $\nabla f$. The minimum is $-|\nabla f|$ in the direction of $-\nabla f$.]]`],
+['等值面的切平面|Tangent plane to a level surface',r`[[曲面 $F(x,y,z)=k$ 的法向量是 $\nabla F$：|The normal vector to $F(x,y,z)=k$ is $\nabla F$:]] $$F_x\,(x-x_0)+F_y\,(y-y_0)+F_z\,(z-z_0)=0$$`]],
+n:[r`[[方向向量要先化成單位向量。|Normalize the direction vector first.]]`,r`[[$\nabla f$ 與等高線垂直，而沿等高線方向的變化率是 0。|$\nabla f$ is perpendicular to the level curve, and the rate of change along the level curve is 0.]]`,r`[[$f$ 不可微時，不能用 $\nabla f\cdot\mathbf u$，要回到定義|If $f$ is not differentiable, $\nabla f\cdot\mathbf u$ may fail. Use the definition]] $\lim_{h\to0}\frac{f(a+hu_1,\,b+hu_2)-f(a,b)}h$[[。|.]]`]},
+'14.7':{b:[
+['臨界點|Critical points',r`$f_x=0$ [[且|and]] $f_y=0$[[，或其中一個偏導數不存在。|, or one of the partial derivatives does not exist.]]`],
+['二階檢定|Second Derivatives Test',r`[[在 $\nabla f=\mathbf 0$ 的臨界點，且二階偏導數連續：|At a critical point with $\nabla f=\mathbf 0$ and continuous second derivatives:]] $$D=f_{xx}f_{yy}-(f_{xy})^2$$`],
+['閉區域上的最大最小值|Extremes on a closed, bounded set',r`[[(1) 求內部臨界點的值。(2) 求邊界上的極值。(3) 比較所有的值。|(1) Find the values at interior critical points. (2) Find the extremes on the boundary. (3) Compare all the values.]]`]],
+tb:[['$D$','$f_{xx}$','[[結論|Conclusion]]'],['$D>0$','$>0$','[[局部極小|local minimum]]'],['$D>0$','$<0$','[[局部極大|local maximum]]'],['$D<0$','','[[鞍點|saddle point]]'],['$D=0$','','[[無法判定|no information]]']],
+n:[r`[[解聯立方程式時，不要直接除以可能為 0 的式子。|When solving the system, do not divide by an expression that could be 0.]]`,r`[[邊界要分段處理，也別漏了頂點。|Treat the boundary piece by piece and include the corners.]]`]},
+'14.8':{b:[
+['一個條件|One constraint',r`[[在 $g=k$ 上求 $f$ 的極值，解|To find the extremes of $f$ on $g=k$, solve]] $$\nabla f=\lambda\nabla g,\qquad g=k\qquad(\nabla g\neq\mathbf 0)$$`],
+['兩個條件|Two constraints',r`$$\nabla f=\lambda\nabla g+\mu\nabla h,\qquad g=k,\quad h=c$$`],
+['步驟|Steps',r`[[解出所有滿足條件的點，算出每一點的 $f$ 值，最大的是最大值，最小的是最小值。|Find every point that satisfies the system and evaluate $f$ at each. The largest is the maximum and the smallest is the minimum.]]`],
+['區域 $g\\le k$|Regions $g\\le k$',r`[[內部找臨界點，邊界用 Lagrange 乘數，再比較。|Find critical points inside, use Lagrange multipliers on the boundary, then compare.]]`]],
+n:[r`[[消去 $\lambda$ 時，要分開討論變數為 0 的情形。|Treat the cases where a variable is 0 separately when you eliminate $\lambda$.]]`,r`[[條件曲線無界時，最大值或最小值可能不存在。|If the constraint curve is unbounded, a maximum or minimum may not exist.]]`,r`[[也要檢查條件上 $\nabla g=\mathbf 0$ 的點。|Also check points on the constraint where $\nabla g=\mathbf 0$.]]`]},
+'15.1':{b:[
+['意義|Meaning',r`[[$f\ge0$ 時，$\iint_Rf\,dA$ 是曲面 $z=f(x,y)$ 之下、$R$ 之上的體積。|When $f\ge0$, $\iint_Rf\,dA$ is the volume under $z=f(x,y)$ and above $R$.]]`],
+['Fubini 定理|Fubini\'s Theorem',r`[[$f$ 在 $R=[a,b]\times[c,d]$ 上連續時，|If $f$ is continuous on $R=[a,b]\times[c,d]$,]] $$\iint_Rf\,dA=\int_a^b\int_c^df\,dy\,dx=\int_c^d\int_a^bf\,dx\,dy$$`],
+['可分離|Separable integrands',r`$$\iint_Rg(x)h(y)\,dA=\int_a^bg(x)\,dx\int_c^dh(y)\,dy$$`],
+['平均值|Average value',r`$$f_{\text{avg}}=\frac1{A(R)}\iint_Rf\,dA$$`]],
+n:[r`[[先做內層積分，另一個變數當常數。|Do the inner integral first, with the other variable held constant.]]`,r`[[選較簡單的次序。例如 $xe^{xy}$ 先對 $y$ 積分，可以避免分部積分。|Choose the easier order. For $xe^{xy}$, integrating in $y$ first avoids integration by parts.]]`]},
+'15.2':{b:[
+['第一型區域|Type I region',r`$D:\ a\le x\le b,\ g_1(x)\le y\le g_2(x)$ $$\iint_Df\,dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f\,dy\,dx$$`],
+['第二型區域|Type II region',r`$D:\ c\le y\le d,\ h_1(y)\le x\le h_2(y)$ $$\iint_Df\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f\,dx\,dy$$`],
+['交換次序|Reversing the order',r`[[由上下限寫出不等式，畫出 $D$，再換方向讀出新的上下限。|Write the limits as inequalities, sketch $D$, then read off the limits in the other direction.]]`],
+['面積與體積|Area and volume',r`$$A(D)=\iint_D1\,dA,\qquad V=\iint_D(z_{\text{top}}-z_{\text{bottom}})\,dA$$`]],
+n:[r`[[外層的上下限一定是常數。|The outer limits are always constants.]]`,r`[[內層積不出來（例如 $e^{x^2}$、$\sin(y^2)$）時，試著交換次序。|If the inner integral has no elementary antiderivative, as with $e^{x^2}$ or $\sin(y^2)$, try reversing the order.]]`,r`[[區域對稱且被積函數是奇函數時，積分為 0。|An odd integrand over a symmetric region integrates to 0.]]`]},
+'15.3':{b:[
+['變換公式|Change to polar coordinates',r`$D:\ \alpha\le\theta\le\beta,\ h_1(\theta)\le r\le h_2(\theta)$ $$\iint_Df(x,y)\,dA=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta$$`],
+['面積|Area',r`$$A=\int_\alpha^\beta\frac12\left(h_2(\theta)^2-h_1(\theta)^2\right)d\theta$$`],
+['何時使用|When to use',r`[[區域是圓、圓環、扇形，或被積函數含 $x^2+y^2$。|The region is a disk, ring or sector, or the integrand contains $x^2+y^2$.]]`],
+['偏移的圓|Shifted circles',r`$$x^2+y^2=2ax\ \Leftrightarrow\ r=2a\cos\theta,\qquad x^2+y^2=2ay\ \Leftrightarrow\ r=2a\sin\theta$$`]],
+n:[r`[[別漏了 $r$：$dA=r\,dr\,d\theta$。|Do not forget the factor $r$: $dA=r\,dr\,d\theta$.]]`,r`[[$r=2a\cos\theta$（$a>0$）的 $\theta$ 範圍是 $-\frac\pi2$ 到 $\frac\pi2$，不是一整圈。|For $r=2a\cos\theta$ with $a>0$, $\theta$ runs from $-\frac\pi2$ to $\frac\pi2$, not a full turn.]]`]},
+'15.4':{b:[
+['質量與質心|Mass and center of mass',r`$$m=\iint_D\rho\,dA,\qquad \bar x=\frac1m\iint_Dx\rho\,dA,\qquad \bar y=\frac1m\iint_Dy\rho\,dA$$`],
+['轉動慣量|Moments of inertia',r`$$I_x=\iint_Dy^2\rho\,dA,\qquad I_y=\iint_Dx^2\rho\,dA,\qquad I_0=I_x+I_y$$`],
+['聯合密度|Joint density',r`$f\ge0$, $\iint_{\mathbb R^2}f\,dA=1$ $$P((X,Y)\in D)=\iint_Df(x,y)\,dA$$`],
+['期望值|Expected values',r`$$E(X)=\iint_{\mathbb R^2}xf\,dA,\qquad E(Y)=\iint_{\mathbb R^2}yf\,dA$$`],
+['獨立|Independence',r`$f(x,y)=f_1(x)\,f_2(y)$[[。指數分布的平均是 $\mu$ 時，$f_1(x)=\frac1\mu e^{-x/\mu}$，$x\ge0$。|. For an exponential distribution with mean $\mu$, $f_1(x)=\frac1\mu e^{-x/\mu}$ for $x\ge0$.]]`]],
+n:[r`[[$\bar x$ 用 $x\rho$，但 $I_x$ 用 $y^2\rho$，因為 $I_x$ 量的是到 $x$ 軸的距離。|$\bar x$ uses $x\rho$, but $I_x$ uses $y^2\rho$, because $I_x$ measures distance from the $x$-axis.]]`,r`[[區域和密度都對稱時，質心在對稱軸上。|If both the region and the density are symmetric, the center of mass lies on the axis of symmetry.]]`]},
+'15.6':{b:[
+['疊代積分|Iterated integral',r`$E:\ (x,y)\in D,\ u_1(x,y)\le z\le u_2(x,y)$ $$\iiint_Ef\,dV=\iint_D\left[\int_{u_1(x,y)}^{u_2(x,y)}f\,dz\right]dA$$`],
+['體積|Volume',r`$$V(E)=\iiint_E1\,dV$$`],
+['質量與質心|Mass and center of mass',r`$$m=\iiint_E\rho\,dV,\qquad \bar z=\frac1m\iiint_Ez\rho\,dV$$`],
+['步驟|Steps',r`[[選投影方向，先定最內層的上下曲面，再把投影區域 $D$ 當成二重積分處理。|Choose a direction to project, find the two surfaces for the innermost limits, then set up a double integral over the projection $D$.]]`]],
+n:[r`[[內層的上下限可以含外層變數，最外層必須是常數。|Inner limits may contain the outer variables. The outermost limits must be constants.]]`,r`[[投影區域是圓時，外面兩層改用極座標。|When the projection is a disk, switch the outer two integrals to polar coordinates.]]`]},
+'15.7':{b:[
+['座標轉換|Converting coordinates',r`$$x=r\cos\theta,\quad y=r\sin\theta,\quad z=z,\qquad r^2=x^2+y^2$$`],
+['體積元素|Volume element',r`$$dV=r\,dz\,dr\,d\theta$$`],
+['常見曲面|Common surfaces',r`[[圓柱面 $r=a$、圓錐面 $z=r$、拋物面 $z=r^2$、球面 $r^2+z^2=a^2$。|Cylinder $r=a$, cone $z=r$, paraboloid $z=r^2$, sphere $r^2+z^2=a^2$.]]`],
+['三重積分|Triple integral',r`$$\iiint_Ef\,dV=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}\int_{u_1}^{u_2}f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr\,d\theta$$`]],
+n:[r`[[別漏了 $r$。|Do not forget the factor $r$.]]`,r`[[令兩曲面的 $z$ 相等，就能求出 $r$ 的範圍。|Set the two $z$-values equal to find the range of $r$.]]`,r`[[以 $z$ 軸為對稱軸，而且曲面能寫成 $z=u(r)$ 時最適合。|This works best when the solid is symmetric about the $z$-axis and bounded by surfaces $z=u(r)$.]]`]},
+'15.8':{b:[
+['座標轉換|Converting coordinates',r`$$x=\rho\sin\phi\cos\theta,\quad y=\rho\sin\phi\sin\theta,\quad z=\rho\cos\phi$$ $$\rho^2=x^2+y^2+z^2,\qquad \rho\ge0,\quad 0\le\phi\le\pi$$`],
+['體積元素|Volume element',r`$$dV=\rho^2\sin\phi\,d\rho\,d\theta\,d\phi$$`],
+['常見曲面|Common surfaces',r`[[球面 $\rho=a$、圓錐面 $\phi=c$、水平面 $z=a$ 即 $\rho=a\sec\phi$、球面 $x^2+y^2+z^2=2az$ 即 $\rho=2a\cos\phi$。|Sphere $\rho=a$, cone $\phi=c$, plane $z=a$ or $\rho=a\sec\phi$, sphere $x^2+y^2+z^2=2az$ or $\rho=2a\cos\phi$.]]`],
+['常用式|Useful identity',r`$$x^2+y^2=\rho^2\sin^2\phi$$`]],
+n:[r`[[$\phi$ 從正 $z$ 軸量起，$z=\sqrt{x^2+y^2}$ 是 $\phi=\frac\pi4$。|$\phi$ is measured from the positive $z$-axis, so $z=\sqrt{x^2+y^2}$ is $\phi=\frac\pi4$.]]`,r`[[別漏了 $\rho^2\sin\phi$。|Do not forget the factor $\rho^2\sin\phi$.]]`,r`[[「圓錐面之上」是 $0\le\phi\le c$，靠近正 $z$ 軸的那一側。|“Above the cone” means $0\le\phi\le c$, the side near the positive $z$-axis.]]`]},
+'15.9':{b:[
+['Jacobian',r`$$\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}x_u&x_v\\y_u&y_v\end{vmatrix}=x_uy_v-x_vy_u$$`],
+['變數變換|Change of variables',r`[[變換是一對一（邊界可除外）且 Jacobian 不為 0 時，|If the transformation is one-to-one, except perhaps on the boundary, and its Jacobian is nonzero,]] $$\iint_Rf(x,y)\,dA=\iint_Sf(x(u,v),y(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$$`],
+['反過來算|Using the inverse',r`$$\frac{\partial(x,y)}{\partial(u,v)}=\frac1{\partial(u,v)/\partial(x,y)}$$`],
+['怎麼選 $u,v$|Choosing $u,v$',r`[[看邊界：$R$ 的邊界若是 $g=c_1,c_2$ 與 $h=d_1,d_2$，取 $u=g,\ v=h$。或看被積函數裡重複出現的式子。|Look at the boundary: if $R$ is bounded by $g=c_1,c_2$ and $h=d_1,d_2$, take $u=g,\ v=h$. Or look for expressions that repeat in the integrand.]]`]],
+n:[r`[[積分時 Jacobian 要取絕對值。|Use the absolute value of the Jacobian in the integral.]]`,r`[[區域、被積函數、$dA$ 三樣都要換。|Change all three: the region, the integrand and $dA$.]]`,r`[[把 $R$ 的每條邊界換成 $u,v$ 的方程式，就能得到 $S$。|Convert each boundary of $R$ into an equation in $u,v$ to find $S$.]]`]}
+};
+Object.assign(SUM,{
+'16.1':{b:[
+['向量場|Vector field',r`[[在每一點給一個向量：|Assigns a vector to every point:]] $$\mathbf F(x,y)=P\,\mathbf i+Q\,\mathbf j,\quad \mathbf F(x,y,z)=P\,\mathbf i+Q\,\mathbf j+R\,\mathbf k$$`],
+['梯度場|Gradient field',r`$$\nabla f=f_x\,\mathbf i+f_y\,\mathbf j+f_z\,\mathbf k$$[[梯度垂直於等高線，長度越大表示等高線越密。|The gradient is perpendicular to the level curves, and it is longer where they are closer together.]]`],
+['保守場與位能|Conservative field and potential',r`[[若 $\mathbf F=\nabla f$，稱 $\mathbf F$ 為保守場，$f$ 是它的位能函數。|If $\mathbf F=\nabla f$, then $\mathbf F$ is conservative and $f$ is a potential function.]]`],
+['流線|Flow lines',r`[[處處和 $\mathbf F$ 相切的曲線：|Curves tangent to $\mathbf F$ at every point:]] $$\frac{dx}{dt}=P,\quad \frac{dy}{dt}=Q$$`]],
+n:[r`[[認圖時先看坐標軸上的箭頭，再看分量的正負號。|To match a field with its plot, check the arrows on the axes first, then the signs of the components.]]`,r`[[分量只含 $x$ 時，同一條鉛直線上的箭頭都相同。|If the components depend only on $x$, the arrows on each vertical line are equal.]]`]},
+'16.2':{b:[
+['對弧長|With respect to arc length',r`$$\int_Cf\,ds=\int_a^bf(\mathbf r(t))\,|\mathbf r'(t)|\,dt$$`],
+['對 $x,y,z$|With respect to $x,y,z$',r`$$\int_CP\,dx+Q\,dy+R\,dz=\int_a^b\left(Px'+Qy'+Rz'\right)dt$$`],
+['向量場|Vector fields',r`$$\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt=\int_C\mathbf F\cdot\mathbf T\,ds$$[[這也是力場 $\mathbf F$ 沿 $C$ 所作的功。|This is also the work done by the force field $\mathbf F$ along $C$.]]`],
+['線段|Line segment',r`$$\mathbf r(t)=(1-t)\,\mathbf r_0+t\,\mathbf r_1,\quad 0\le t\le1$$`],
+['細線的質量與質心|Mass and center of mass of a wire',r`$$m=\int_C\rho\,ds,\quad \bar x=\frac1m\int_Cx\rho\,ds$$`]],
+n:[r`[[$C$ 反向時，$\int_C\mathbf F\cdot d\mathbf r$ 變號，$\int_Cf\,ds$ 不變。|Reversing $C$ changes the sign of $\int_C\mathbf F\cdot d\mathbf r$ but not of $\int_Cf\,ds$.]]`,r`[[曲線由幾段組成時，分段參數化再相加。|If $C$ has several pieces, parametrize each piece and add.]]`,r`[[換成 $t$ 之後，被積函數裡不能再有 $x,y,z$。|After substituting, no $x,y,z$ should remain in the integrand.]]`]},
+'16.3':{b:[
+['線積分基本定理|Fundamental Theorem',r`$$\int_C\nabla f\cdot d\mathbf r=f(\mathbf r(b))-f(\mathbf r(a))$$`],
+['與路徑無關|Independence of path',r`[[在開的連通區域 $D$ 上，下面三件事等價：$\mathbf F$ 是保守場；線積分與路徑無關；$D$ 內每一條封閉曲線都有|On an open connected region $D$ these are equivalent: $\mathbf F$ is conservative; line integrals are independent of path; for every closed curve in $D$]] $$\oint_C\mathbf F\cdot d\mathbf r=0$$`],
+['平面上的判別|Test in the plane',r`[[保守場一定滿足下式。反過來，$D$ 是單連通時，滿足下式就是保守場。|A conservative field always satisfies this. Conversely, if $D$ is simply-connected, this makes $\mathbf F$ conservative.]] $$\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$$`],
+['求位能函數|Finding a potential',r`[[由 $f_x=P$ 對 $x$ 積分，得到 $f=\cdots+g(y,z)$，再用 $f_y=Q$、$f_z=R$ 定出 $g$。|Integrate $f_x=P$ to get $f=\cdots+g(y,z)$, then find $g$ from $f_y=Q$ and $f_z=R$.]]`]],
+n:[r`[[先算 $Q_x-P_y$。不等於 0，就一定不是保守場。|Compute $Q_x-P_y$ first. If it is not 0, the field is not conservative.]]`,r`[[等於 0 時再看定義域有沒有洞。有洞就不能直接下結論，要另外檢查繞洞一圈的線積分。|If it is 0, check the domain for holes. With a hole you cannot conclude yet: also check the integral around the hole.]]`,r`[[起點和終點別代反。|Do not swap the initial and terminal points.]]`]},
+'16.4':{b:[
+['格林定理|Green’s Theorem',r`[[$C$ 是正向的分段平滑簡單封閉曲線，$D$ 是它圍的區域：|$C$ is a positively oriented, piecewise-smooth, simple closed curve and $D$ is the region it bounds:]] $$\oint_CP\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$$`],
+['正向|Positive orientation',r`[[沿 $C$ 前進時，區域 $D$ 在左手邊。有洞時，外圈逆時針、內圈順時針。|As you travel along $C$, the region $D$ is on your left. With a hole, the outer curve is counterclockwise and the inner one clockwise.]]`],
+['面積|Area',r`$$A=\oint_Cx\,dy=-\oint_Cy\,dx=\frac12\oint_Cx\,dy-y\,dx$$`],
+['曲線不封閉時|When the curve is not closed',r`[[補一條容易算的線段 $C_1$，讓 $C\cup C_1$ 封閉：|Add an easy segment $C_1$ so that $C\cup C_1$ is closed:]] $$\int_C=\iint_D(Q_x-P_y)\,dA-\int_{C_1}$$`]],
+n:[r`[[曲線是順時針時，答案要加負號。|If the curve is clockwise, change the sign.]]`,r`[[$P,Q$ 在 $D$ 內部每一點都要有連續的偏導數。$D$ 內有奇異點時，先用小圓把它挖掉。|$P$ and $Q$ need continuous partial derivatives everywhere in $D$. If there is a singular point inside, cut it out with a small circle first.]]`]},
+'16.5':{b:[
+['旋度|Curl',r`$$\operatorname{curl}\mathbf F=\nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\\partial_x&\partial_y&\partial_z\\P&Q&R\end{vmatrix}$$`],
+['散度|Divergence',r`$$\operatorname{div}\mathbf F=\nabla\cdot\mathbf F=P_x+Q_y+R_z$$`],
+['兩個恆等式|Two identities',r`$$\operatorname{curl}(\nabla f)=\mathbf0,\quad \operatorname{div}(\operatorname{curl}\mathbf F)=0$$`],
+['空間中的保守場|Conservative fields in space',r`[[定義域是單連通（例如整個 $\mathbb R^3$）且 $\operatorname{curl}\mathbf F=\mathbf0$ 時，$\mathbf F$ 是保守場。|If the domain is simply-connected (for example all of $\mathbb R^3$) and $\operatorname{curl}\mathbf F=\mathbf0$, then $\mathbf F$ is conservative.]]`],
+['拉普拉斯算子|Laplace operator',r`$$\nabla^2f=\operatorname{div}(\nabla f)=f_{xx}+f_{yy}+f_{zz}$$`]],
+n:[r`[[旋度是向量，散度是純量，兩者都只能作用在向量場上。|Curl is a vector and divergence is a scalar. Both apply only to vector fields.]]`,r`[[旋度的 $\mathbf j$ 分量是 $P_z-R_x$，順序容易寫反。|The $\mathbf j$ component of the curl is $P_z-R_x$. It is easy to reverse.]]`,r`[[若 $\operatorname{div}\mathbf G\ne0$，$\mathbf G$ 就不可能是別的向量場的旋度。|If $\operatorname{div}\mathbf G\ne0$, then $\mathbf G$ cannot be the curl of another field.]]`]},
+'16.6':{b:[
+['參數曲面|Parametric surface',r`$$\mathbf r(u,v)=x(u,v)\,\mathbf i+y(u,v)\,\mathbf j+z(u,v)\,\mathbf k,\quad (u,v)\in D$$`],
+['切平面的法向量|Normal to the tangent plane',r`$$\mathbf n=\mathbf r_u\times\mathbf r_v$$`],
+['面積|Surface area',r`$$A(S)=\iint_D|\mathbf r_u\times\mathbf r_v|\,dA$$`],
+['函數圖形|Graph of a function',r`$z=g(x,y)$[[：|:]] $$A(S)=\iint_D\sqrt{1+g_x^2+g_y^2}\,dA$$`],
+['常用的 $|\mathbf r_u\times\mathbf r_v|$|Common values of $|\mathbf r_u\times\mathbf r_v|$',r`[[球面（用 $\phi,\theta$）$a^2\sin\phi$；圓柱面（用 $\theta,z$）$a$；圓錐面 $z=r$（用 $r,\theta$）$\sqrt2\,r$。|Sphere (in $\phi,\theta$): $a^2\sin\phi$. Cylinder (in $\theta,z$): $a$. Cone $z=r$ (in $r,\theta$): $\sqrt2\,r$.]]`]],
+n:[r`[[認曲面：消去 $u,v$ 找出 $x,y,z$ 的關係，並檢查參數範圍。|To identify a surface, eliminate $u,v$ to relate $x,y,z$, and check the parameter range.]]`,r`[[用公式 $\sqrt{1+g_x^2+g_y^2}\,dA$ 換極座標時，$dA=r\,dr\,d\theta$ 的 $r$ 別漏掉。|When you change $\sqrt{1+g_x^2+g_y^2}\,dA$ to polar coordinates, keep the $r$ in $dA=r\,dr\,d\theta$.]]`]},
+'16.7':{b:[
+['純量函數|Scalar functions',r`$$\iint_Sf\,dS=\iint_Df(\mathbf r(u,v))\,|\mathbf r_u\times\mathbf r_v|\,dA$$`],
+['通量|Flux',r`$$\iint_S\mathbf F\cdot d\mathbf S=\iint_S\mathbf F\cdot\mathbf n\,dS=\iint_D\mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,dA$$`],
+['圖形 $z=g(x,y)$，向上|Graph $z=g(x,y)$, upward',r`$$\iint_S\mathbf F\cdot d\mathbf S=\iint_D\left(-Pg_x-Qg_y+R\right)dA$$`],
+['半徑 $a$ 的球面，向外|Sphere of radius $a$, outward',r`$$\mathbf n=\frac{\langle x,y,z\rangle}a,\quad dS=a^2\sin\phi\,d\phi\,d\theta$$`]],
+n:[r`[[算通量前先檢查方向：題目要向上還是向下、向外還是向內？相反就加負號。|Before computing a flux, check the orientation: upward or downward, outward or inward? If yours is opposite, change the sign.]]`,r`[[封閉曲面的正向是向外。|The positive orientation of a closed surface is outward.]]`,r`[[$dS$ 帶絕對值，$d\mathbf S$ 帶方向，不要混用。|$dS$ carries a length, $d\mathbf S$ carries a direction. Do not mix them.]]`]},
+'16.8':{b:[
+['斯托克斯定理|Stokes’ Theorem',r`$$\oint_{\partial S}\mathbf F\cdot d\mathbf r=\iint_S\operatorname{curl}\mathbf F\cdot d\mathbf S$$`],
+['方向|Orientation',r`[[右手拇指指向 $\mathbf n$，四指彎曲的方向就是邊界的方向。|Point your right thumb along $\mathbf n$. Your fingers curl in the direction of the boundary.]]`],
+['換曲面|Changing the surface',r`[[$S_1,S_2$ 有相同的邊界和方向時，|If $S_1,S_2$ have the same oriented boundary,]] $$\iint_{S_1}\operatorname{curl}\mathbf F\cdot d\mathbf S=\iint_{S_2}\operatorname{curl}\mathbf F\cdot d\mathbf S$$`],
+['常見題型|Common types',r`[[(1) 線積分太難，改算旋度的通量，$S$ 選最簡單的平面區域。(2) 旋度的通量太難，改算邊界線積分，或換成較簡單的 $S$。(3) 曲線不封閉，先補線段。|(1) A hard line integral: compute the flux of the curl through the simplest $S$. (2) A hard flux of a curl: use the boundary line integral or a simpler $S$. (3) A curve that is not closed: close it with a segment first.]]`]],
+n:[r`[[先找出邊界曲線，再依 $\mathbf n$ 定方向。|Find the boundary curve first, then orient it from $\mathbf n$.]]`,r`[[只有旋度的通量才能這樣換曲面。|You may change the surface like this only for the flux of a curl.]]`]},
+'16.9':{b:[
+['散度定理|The Divergence Theorem',r`[[$E$ 是立體，$S$ 是它的邊界，方向向外：|$E$ is a solid and $S$ is its boundary surface, oriented outward:]] $$\iint_S\mathbf F\cdot d\mathbf S=\iiint_E\operatorname{div}\mathbf F\,dV$$`],
+['曲面不封閉時|When the surface is not closed',r`[[補一個簡單的曲面 $S_1$（通常是圓盤）：|Add a simple surface $S_1$, usually a disk:]] $$\iint_S=\iiint_E\operatorname{div}\mathbf F\,dV-\iint_{S_1}$$`],
+['平方反比場|Inverse-square field',r`$\mathbf F=\dfrac{\mathbf r}{|\mathbf r|^3}$ [[在原點以外散度為 0。穿過封閉曲面向外的通量，原點在內部時是 $4\pi$，在外部時是 0。|has divergence 0 away from the origin. Its outward flux through a closed surface is $4\pi$ if the origin is inside and 0 if it is outside.]]`],
+['四個定理|The four theorems',r`[[線積分基本定理、格林定理、斯托克斯定理、散度定理，都是把「導數在區域上的積分」換成「函數在邊界上的值」。|The Fundamental Theorem for Line Integrals and the theorems of Green, Stokes and Gauss all turn an integral of a derivative over a region into values on its boundary.]]`]],
+n:[r`[[曲面要封閉，方向要向外。向內就加負號。|The surface must be closed and oriented outward. If it is oriented inward, change the sign.]]`,r`[[$\mathbf F$ 在 $E$ 內有奇異點時，先挖掉一個小球。|If $\mathbf F$ has a singular point inside $E$, cut out a small ball first.]]`,r`[[算完散度，依立體的形狀選柱座標或球座標。|After finding the divergence, choose cylindrical or spherical coordinates to fit the solid.]]`]},
+'11.1':{b:[
+['極限|Limit',r`[[$x\ge1$ 時的 $f$ 滿足 $f(n)=a_n$，而且 $\lim_{x\to\infty}f(x)=L$，則 $\lim a_n=L$。這時可以用羅必達法則。|If $f(n)=a_n$ and $\lim_{x\to\infty}f(x)=L$, then $\lim a_n=L$. This is when l'Hospital's Rule can be used.]]`],
+['夾擠定理|Squeeze Theorem',r`[[$a_n\le b_n\le c_n$ 且 $a_n,c_n\to L$，則 $b_n\to L$。特別地，$|a_n|\to0$ 則 $a_n\to0$。|If $a_n\le b_n\le c_n$ and $a_n,c_n\to L$, then $b_n\to L$. In particular, if $|a_n|\to0$ then $a_n\to0$.]]`],
+['常用極限|Useful limits',r`$$r^n\to0\ (|r|<1),\quad \left(1+\frac xn\right)^n\to e^x,\quad \sqrt[n]n\to1,\quad \frac{x^n}{n!}\to0$$`],
+['單調數列定理|Monotonic Sequence Theorem',r`[[有界而且單調的數列必收斂。|Every bounded, monotonic sequence converges.]]`]],
+n:[r`[[遞迴數列要先說明收斂，才能把 $L$ 代入等式的兩邊。|For a recursive sequence, show that it converges before you substitute $L$ into both sides.]]`,r`[[解出多個 $L$ 時，用範圍挑出正確的。|If you get several values of $L$, use the bounds to choose.]]`,r`[[成長速度：|Rates of growth:]] $\ln n\ll n^p\ll a^n\ll n!\ll n^n$ ($p>0,\ a>1$)`]},
+'11.2':{b:[
+['級數的和|Sum of a series',r`$$s_n=a_1+\cdots+a_n,\quad \sum_{n=1}^\infty a_n=\lim_{n\to\infty}s_n$$`],
+['幾何級數|Geometric series',r`$|r|<1$ [[時收斂，$|r|\ge1$ 時發散（$a\ne0$）。|converges, $|r|\ge1$ diverges ($a\ne0$).]] $$\sum_{n=1}^\infty ar^{n-1}=\frac a{1-r}$$`],
+['可消去的級數|Telescoping series',r`[[用部分分式拆開，寫出 $s_n$，留下前後沒消掉的項。|Split by partial fractions, write out $s_n$ and keep the terms that survive.]]`],
+['發散審斂法|Test for Divergence',r`[[$\lim a_n$ 不存在或不等於 0，則 $\sum a_n$ 發散。|If $\lim a_n$ does not exist or is not 0, then $\sum a_n$ diverges.]]`]],
+n:[r`[[$a_n\to0$ 不保證收斂，例如 $\sum\frac1n$ 發散。|$a_n\to0$ does not guarantee convergence: $\sum\frac1n$ diverges.]]`,r`[[公式中的 $a$ 是首項，不管 $n$ 從多少開始，先寫出第一項。|In the formula $a$ is the first term. Whatever $n$ starts from, write out the first term.]]`]},
+'11.3':{b:[
+['積分審斂法|Integral Test',r`[[$f$ 在 $[1,\infty)$ 連續、恆正、遞減，$a_n=f(n)$，則|If $f$ is continuous, positive and decreasing on $[1,\infty)$ and $a_n=f(n)$, then]] $\sum a_n$ [[和|and]] $\int_1^\infty f(x)\,dx$ [[同時收斂或同時發散。|both converge or both diverge.]]`],
+['$p$ 級數|$p$-series',r`$\displaystyle\sum_{n=1}^\infty\frac1{n^p}$ [[在 $p>1$ 時收斂，$p\le1$ 時發散。|converges if $p>1$ and diverges if $p\le1$.]]`],
+['餘項估計|Remainder estimate',r`$R_n=s-s_n$ $$\int_{n+1}^\infty f(x)\,dx\le R_n\le\int_n^\infty f(x)\,dx$$`]],
+n:[r`[[先檢查連續、恆正、遞減三個條件。只要從某一項之後遞減就可以。|Check that $f$ is continuous, positive and decreasing. Eventually decreasing is enough.]]`,r`[[積分的值不等於級數的和。|The value of the integral is not the sum of the series.]]`]},
+'11.4':{b:[
+['比較審斂法|Direct Comparison Test',r`[[$a_n,b_n\ge0$ 且 $a_n\le b_n$：$\sum b_n$ 收斂則 $\sum a_n$ 收斂；$\sum a_n$ 發散則 $\sum b_n$ 發散。|If $a_n,b_n\ge0$ and $a_n\le b_n$: when $\sum b_n$ converges, so does $\sum a_n$; when $\sum a_n$ diverges, so does $\sum b_n$.]]`],
+['拿什麼來比|What to compare with',r`[[通常是 $p$ 級數或幾何級數。只留分子和分母中成長最快的項，就看得出要和誰比。|Usually a $p$-series or a geometric series. Keep only the fastest-growing terms of the numerator and denominator.]]`],
+['常用不等式|Useful inequalities',r`$$0\le\sin^2n\le1,\quad \ln n<n,\quad n!\ge2^{n-1}$$`]],
+n:[r`[[小於發散的級數、大於收斂的級數，都得不到結論。|Being smaller than a divergent series, or larger than a convergent one, tells you nothing.]]`,r`[[不等式只要從某一項之後成立就可以。|The inequality only needs to hold from some term on.]]`,r`[[115 學年度課綱中，本節不考極限比較審斂法。|The Limit Comparison Test is not covered in the 115 syllabus.]]`]},
+'11.5':{b:[
+['交錯級數審斂法|Alternating Series Test',r`$\sum(-1)^{n-1}b_n$ ($b_n>0$) [[滿足下面兩個條件時收斂：|converges if]] $$b_{n+1}\le b_n,\quad \lim_{n\to\infty}b_n=0$$`],
+['誤差估計|Error estimate',r`$$|R_n|=|s-s_n|\le b_{n+1}$$`],
+['絕對收斂|Absolute convergence',r`[[$\sum|a_n|$ 收斂時稱絕對收斂，此時 $\sum a_n$ 也收斂。|If $\sum|a_n|$ converges, the series is absolutely convergent, and then $\sum a_n$ converges too.]]`],
+['條件收斂|Conditional convergence',r`[[$\sum a_n$ 收斂，但 $\sum|a_n|$ 發散。|$\sum a_n$ converges but $\sum|a_n|$ diverges.]]`]],
+n:[r`[[分類的順序：先看 $a_n\to0$，再看 $\sum|a_n|$，最後才用交錯級數審斂法。|To classify: check $a_n\to0$, then $\sum|a_n|$, and only then use the Alternating Series Test.]]`,r`[[$b_n\not\to0$ 時級數發散，理由是發散審斂法，不是交錯級數審斂法。|If $b_n\not\to0$, the series diverges by the Test for Divergence, not by the Alternating Series Test.]]`,r`[[誤差估計只能用在滿足兩個條件的交錯級數。|The error estimate applies only to alternating series that satisfy both conditions.]]`]},
+'11.6':{b:[
+['比值審斂法|Ratio Test',r`$$L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$$`],
+['根值審斂法|Root Test',r`$$L=\lim_{n\to\infty}\sqrt[n]{|a_n|}$$`],
+['結論|Conclusion',r`[[$L<1$ 絕對收斂；$L>1$ 或 $L=\infty$ 發散；$L=1$ 無法判定。|$L<1$: absolutely convergent. $L>1$ or $L=\infty$: divergent. $L=1$: no conclusion.]]`],
+['怎麼選|Which to use',r`[[有 $n!$ 或 $r^n$ 用比值，整個式子是 $n$ 次方用根值。|Use the Ratio Test for $n!$ or $r^n$, and the Root Test when the whole term is an $n$th power.]]`]],
+n:[r`[[只有 $n$ 的多項式或根式時，$L$ 一定是 1，改用比較審斂法。|If $a_n$ has only polynomials or roots of $n$, then $L=1$. Use comparison instead.]]`,r`$(2(n+1))!=(2n+2)(2n+1)(2n)!$`,r`$\left(1+\frac1n\right)^n\to e$[[，$\left(\frac n{n+1}\right)^n\to\frac1e$。|, $\left(\frac n{n+1}\right)^n\to\frac1e$.]]`]},
+'11.8':{b:[
+['冪級數|Power series',r`[[中心在 $a$：|Centered at $a$:]] $$\sum_{n=0}^\infty c_n(x-a)^n$$`],
+['收斂半徑|Radius of convergence',r`[[只有三種情形：只在 $x=a$ 收斂（$R=0$）；對所有 $x$ 收斂（$R=\infty$）；$|x-a|<R$ 收斂、$|x-a|>R$ 發散。|Three cases: converges only at $x=a$ ($R=0$); converges for all $x$ ($R=\infty$); converges for $|x-a|<R$ and diverges for $|x-a|>R$.]]`],
+['步驟|Steps',r`[[(1) 用比值或根值審斂法求 $R$。(2) 把 $x=a-R$ 和 $x=a+R$ 分別代入，用其他審斂法判斷。|(1) Find $R$ with the Ratio or Root Test. (2) Substitute $x=a-R$ and $x=a+R$ and use other tests.]]`]],
+n:[r`[[端點的比值極限一定是 1，不能再用比值審斂法。|At an endpoint the ratio limit is 1, so the Ratio Test cannot decide.]]`,r`[[遇到 $(2x-1)^n$，先改寫成 $2^n\left(x-\frac12\right)^n$ 再讀中心和半徑。|Rewrite $(2x-1)^n$ as $2^n\left(x-\frac12\right)^n$ before reading off the center and radius.]]`]},
+'11.9':{b:[
+['出發點|Starting point',r`$$\frac1{1-x}=\sum_{n=0}^\infty x^n,\quad |x|<1$$`],
+['逐項微分與積分|Differentiating and integrating term by term',r`$f(x)=\sum c_n(x-a)^n$ $$f'(x)=\sum_{n=1}^\infty nc_n(x-a)^{n-1},\quad \int f(x)\,dx=C+\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}$$[[收斂半徑不變，端點要重新檢查。|The radius stays the same, but check the endpoints again.]]`],
+['常用變形|Common forms',r`$$\frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1},\quad \ln(1+x)=\sum_{n=1}^\infty(-1)^{n-1}\frac{x^n}n$$`]],
+n:[r`[[先提出常數，把分母化成 $1-(\ \cdot\ )$ 的形式。|Factor out a constant so that the denominator becomes $1-(\ \cdot\ )$.]]`,r`[[半徑由「公比的絕對值小於 1」解出。|Find the radius by solving “the common ratio is less than 1 in absolute value.”]]`,r`[[積分後要代一點定出 $C$。|After integrating, plug in a point to find $C$.]]`]},
+'11.10':{b:[
+['Taylor 級數|Taylor series',r`$$f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n$$[[$a=0$ 時稱為 Maclaurin 級數。|When $a=0$ it is the Maclaurin series.]]`],
+['反求導數|Finding derivatives',r`[[若 $f(x)=\sum c_nx^n$，則|If $f(x)=\sum c_nx^n$, then]] $$f^{(n)}(0)=n!\,c_n$$`],
+['二項級數|Binomial series',r`$$(1+x)^k=1+kx+\frac{k(k-1)}{2!}x^2+\frac{k(k-1)(k-2)}{3!}x^3+\cdots$$`]],
+tb:[['[[函數|Function]]','[[Maclaurin 級數|Maclaurin series]]','R'],
+[r`$\frac1{1-x}$`,r`$1+x+x^2+x^3+\cdots$`,'1'],[r`$e^x$`,r`$1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$`,r`$\infty$`],[r`$\sin x$`,r`$x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$`,r`$\infty$`],[r`$\cos x$`,r`$1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots$`,r`$\infty$`],[r`$\arctan x$`,r`$x-\frac{x^3}3+\frac{x^5}5-\cdots$`,'1'],[r`$\ln(1+x)$`,r`$x-\frac{x^2}2+\frac{x^3}3-\cdots$`,'1'],[r`$(1+x)^k$`,r`$1+kx+\frac{k(k-1)}{2!}x^2+\cdots$`,'1']],
+n:[r`[[能用已知級數代換、相乘、微分、積分的，就不要逐次微分。|Substitute into, multiply, differentiate or integrate known series rather than computing derivatives one by one.]]`,r`[[求極限時，展開到分母的最低次項就夠了。|For limits, expand only as far as the lowest power in the denominator.]]`,r`[[級數是交錯的，就用第一個略去的項估計誤差。|If the series is alternating, bound the error by the first omitted term.]]`]}
+});
